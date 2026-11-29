@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[italic]{mathastext}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{head}{RGB}{237,125,49}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\textbf{Function Machines: Extension}}\par\smallskip
+  {\large Worked Solutions}
+\end{center}
+
+\medskip
+
+\section*{\textcolor{head}{1. Combining machines}}
+
+\noindent\textbf{Q1.} Machine A is $\times 3$; machine B is $+4$.
+
+\begin{enumerate}[label=(\alph*),itemsep=0.6em]
+  \item Put $5$ through A, then B:
+  \[
+    5 \xrightarrow{\times 3} 15 \xrightarrow{+4} 19.
+  \]
+  So the output is $19$.
+
+  \item Put $5$ through B, then A:
+  \[
+    5 \xrightarrow{+4} 9 \xrightarrow{\times 3} 27.
+  \]
+  So the output is $27$.
+
+  \item Yes, the order matters. In part (a), $(5\times 3)+4=19$. In part (b), $(5+4)\times 3=27$. The two operations do not give the same result when performed in a different order.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Q2.} Replace each pair of machines by one machine.
+
+\begin{enumerate}[label=(\alph*),itemsep=0.6em]
+  \item $+7$ then $-3$:
+  \[
+    x+7-3=x+4,
+  \]
+  so the single machine is $+4$.
+
+  \item $\times 6$ then $\div 2$:
+  \[
+    x\times 6\div 2=3x,
+  \]
+  so the single machine is $\times 3$.
+
+  \item $\times 4$ then $\times 5$:
+  \[
+    x\times 4\times 5=20x,
+  \]
+  so the single machine is $\times 20$.
+
+  \item $\div 2$ then $\times 10$:
+  \[
+    x\div 2\times 10=5x,
+  \]
+  so the single machine is $\times 5$.
+
+  \item $-8$ then $+8$:
+  \[
+    x-8+8=x.
+  \]
+  The number comes out unchanged; $-8$ and $+8$ undo each other.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Q3.} A number goes through the same machine several times.
+
+\begin{enumerate}[label=(\alph*),itemsep=0.6em]
+  \item $3$ through $\times 2$ three times:
+  \[
+    3\to 6\to 12\to 24.
+  \]
+  The output is $24$.
+
+  \item $\times 2$ three times means multiplying by $2^3=8$. So the single machine is $\times 8$.
+
+  \item $+5$ four times means adding $5+5+5+5=20$. So the single machine is $+20$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Q4.} The double machine $+3$ then $\times 2$ is used three times, starting with $1$.
+
+For an input $x$, the machine does
+\[
+  x\mapsto (x+3)\times 2.
+\]
+Starting at $1$:
+\[
+  1 \xrightarrow{+3} 4 \xrightarrow{\times 2} 8,
+\]
+\[
+  8 \xrightarrow{+3} 11 \xrightarrow{\times 2} 22,
+\]
+\[
+  22 \xrightarrow{+3} 25 \xrightarrow{\times 2} 50.
+\]
+So
+\[
+  1\to 8\to 22\to 50.
+\]
+
+\section*{\textcolor{head}{2. Reversing machines}}
+
+\noindent\textbf{Q5.} The machine is $\times 2$, used three times, and the output is $56$. Reverse by dividing by $2$ three times:
+\[
+  56\div 2=28,\qquad 28\div 2=14,\qquad 14\div 2=7.
+\]
+The original number was $7$. Check:
+\[
+  7\to 14\to 28\to 56.
+\]
+
+\medskip
+\noindent\textbf{Q6.} The machine is $+7$, used five times, and the output is $40$. Reverse by subtracting $7$ five times:
+\[
+  40-7=33,\quad 33-7=26,\quad 26-7=19,\quad 19-7=12,\quad 12-7=5.
+\]
+The original number was $5$. Check:
+\[
+  5\to 12\to 19\to 26\to 33\to 40.
+\]
+
+\medskip
+\noindent\textbf{Q7.} The machine $+5$ then $\times 2$ does
+\[
+  x\mapsto (x+5)\times 2=2x+10.
+\]
+To reverse it, undo the last step first: undo $\times 2$ by dividing by $2$, then undo $+5$ by subtracting $5$. So the reverse machine is
+\[
+  \div 2 \text{ then } -5.
+\]
+Sam says the reverse is $-5$ then $\div 2$. This is wrong because the steps are in the wrong order.
+
+Test with $3$. Forward:
+\[
+  3\to 3+5=8\to 8\times 2=16.
+\]
+Sam's reverse:
+\[
+  16-5=11,\qquad 11\div 2=5.5,
+\]
+which is not $3$. The correct reverse gives
+\[
+  16\div 2=8,\qquad 8-5=3,
+\]
+so it returns $3$.
+
+\medskip
+\noindent\textbf{Q8.} The double machine is $\times 3$ then $-1$, used twice. The final output is $32$.
+
+Reverse the last use first: undo $-1$ by adding $1$, then undo $\times 3$ by dividing by $3$:
+\[
+  32+1=33,\qquad 33\div 3=11.
+\]
+So after one use the output was $11$. Reverse again:
+\[
+  11+1=12,\qquad 12\div 3=4.
+\]
+The original number was $4$. Check:
+\[
+  4\to 4\times 3-1=11\to 11\times 3-1=32.
+\]
+
+\medskip
+\noindent\textbf{Q9.} The double machine is $\div 2$ then $+6$, used three times. The final output is $9$.
+
+Reverse by undoing $+6$ first, then undoing $\div 2$:
+\[
+  9-6=3,\qquad 3\times 2=6,
+\]
+so after two uses the output was $6$. Reverse again:
+\[
+  6-6=0,\qquad 0\times 2=0,
+\]
+so after one use the output was $0$. Reverse once more:
+\[
+  0-6=-6,\qquad -6\times 2=-12.
+\]
+The original number was $-12$. Check:
+\[
+  -12\to -12\div 2+6=0\to 0\div 2+6=6\to 6\div 2+6=9.
+\]
+
+\medskip
+\noindent\textbf{Q10.} The double machine is $+4$ then $\times 5$, used three times. The final output is $870$.
+
+Reverse the last use first: undo $\times 5$ by dividing by $5$, then undo $+4$ by subtracting $4$:
+\[
+  870\div 5=174,\qquad 174-4=170.
+\]
+Reverse again:
+\[
+  170\div 5=34,\qquad 34-4=30.
+\]
+Reverse once more:
+\[
+  30\div 5=6,\qquad 6-4=2.
+\]
+The original number was $2$. Check:
+\[
+  2\to (2+4)\times 5=30\to (30+4)\times 5=170\to (170+4)\times 5=870.
+\]
+
+\medskip
+\noindent\textbf{Q11.} Let the mystery machine be $\times a$ then $+b$, so it does
+\[
+  x\mapsto ax+b.
+\]
+It turns $2$ into $7$:
+\[
+  2a+b=7.
+\]
+It turns $5$ into $13$:
+\[
+  5a+b=13.
+\]
+Subtract the first equation from the second:
+\[
+  3a=6,
+\]
+so $a=2$. Then
+\[
+  2(2)+b=7 \implies 4+b=7 \implies b=3.
+\]
+So the two steps are $\times 2$ and $+3$.
+
+\begin{enumerate}[label=(\alph*),itemsep=0.6em]
+  \item The steps are $\times 2$, then $+3$.
+  \item For input $10$:
+  \[
+    10\times 2+3=20+3=23.
+  \]
+  \item If the output is $51$, solve
+  \[
+    2x+3=51\implies 2x=48\implies x=24.
+  \]
+  The input was $24$.
+\end{enumerate}
+
+\section*{\textcolor{head}{3. Challenge}}
+
+\noindent\textbf{Q12.} The machine is $\times 3$ then $+2$, so
+\[
+  x\mapsto 3x+2.
+\]
+Starting at $1$:
+\[
+  1\to 3(1)+2=5,
+\]
+\[
+  5\to 3(5)+2=17,
+\]
+\[
+  17\to 3(17)+2=53,
+\]
+\[
+  53\to 3(53)+2=161.
+\]
+So the blanks are $53$ and $161$:
+\[
+  1\to 5\to 17\to 53\to 161.
+\]
+Add $1$ to each output:
+\[
+  5+1=6,\quad 17+1=18,\quad 53+1=54,\quad 161+1=162.
+\]
+This gives
+\[
+  6,\ 18,\ 54,\ 162,
+\]
+and each number is $3$ times the previous one.
+
+Why? If an output is $n$, the next output is $3n+2$. Then adding $1$ gives
+\[
+  (3n+2)+1=3n+3=3(n+1).
+\]
+So each time, the number plus $1$ is multiplied by $3$.
+
+\medskip
+\noindent\textbf{Q13.} For the machine $\times 2$ then $-3$, let the number be $x$. It comes out the same, so
+\[
+  2x-3=x.
+\]
+Then
+\[
+  x-3=0 \implies x=3.
+\]
+Check:
+\[
+  3\times 2-3=6-3=3.
+\]
+So the number is $3$.
+
+For the machine $\times 4$ then $-9$, solve
+\[
+  4x-9=x.
+\]
+Then
+\[
+  3x=9 \implies x=3.
+\]
+Check:
+\[
+  3\times 4-9=12-9=3.
+\]
+So $3$ also works for $\times 4$ then $-9$.
+
+\medskip
+\noindent\textbf{Q14.} The machine is $\times 5$ then $-2$, used four times. The final output is $938$.
+
+Reverse by undoing $-2$ first, then undoing $\times 5$:
+\[
+  938+2=940,\qquad 940\div 5=188.
+\]
+So after three uses the output was $188$. Reverse again:
+\[
+  188+2=190,\qquad 190\div 5=38.
+\]
+So after two uses the output was $38$. Reverse again:
+\[
+  38+2=40,\qquad 40\div 5=8.
+\]
+So after one use the output was $8$. Reverse once more:
+\[
+  8+2=10,\qquad 10\div 5=2.
+\]
+The original number was $2$. Check:
+\[
+  2\to 2\times 5-2=8\to 8\times 5-2=38\to 38\times 5-2=188\to 188\times 5-2=938.
+\]
+
+\medskip
+\noindent\textbf{Q15.} Answers will vary. For example, choose the double machine $\times 2$ then $+1$, starting with $3$, and use it three times:
+\[
+  3\to 3\times 2+1=7,
+\]
+\[
+  7\to 7\times 2+1=15,
+\]
+\[
+  15\to 15\times 2+1=31.
+\]
+So give a partner the machine $\times 2$ then $+1$ and the final output $31$. To find the starting number, reverse three times:
+\[
+  31-1=30,\qquad 30\div 2=15,
+\]
+\[
+  15-1=14,\qquad 14\div 2=7,
+\]
+\[
+  7-1=6,\qquad 6\div 2=3.
+\]
+The starting number is $3$.
+
+\end{document}
