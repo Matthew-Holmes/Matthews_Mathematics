@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[italic]{mathastext}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.arrows,positioning}
+\usepackage{multicol}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{head}{RGB}{237,125,49}
+\definecolor{fwd}{RGB}{197,224,180}
+\definecolor{rev}{RGB}{248,203,173}
+
+\newcounter{qn}
+\newcommand{\Q}{\par\medskip\stepcounter{qn}\textbf{Q\arabic{qn}.}\;}
+\newcommand{\sect}[1]{\par\bigskip{\large\textbf{\textcolor{head}{#1}}}\par\smallskip}
+\newcommand{\gap}{\underline{\hspace{2cm}}}
+\newcommand{\bx}{\framebox[1.1cm]{\rule{0pt}{0.5cm}}}
+
+% function machine box (forward) and chains
+\tikzset{
+  fm/.style={draw, thick, fill=fwd, single arrow, single arrow head extend=3pt,
+             minimum height=1.55cm, minimum width=0.85cm, inner sep=2pt, font=\large},
+  rm/.style={draw, thick, fill=rev, single arrow, shape border rotate=180, single arrow head extend=3pt,
+             minimum height=1.55cm, minimum width=0.85cm, inner sep=2pt, font=\large},
+  num/.style={font=\large, minimum width=0.9cm}}
+% \fmchain{a, ×3, b, +4, c}  -- alternating numbers and operations, left to right
+\newcommand{\fmchain}[1]{%
+  \begin{tikzpicture}[baseline=(n0.base)]
+    \foreach \t [count=\i from 0] in {#1}{
+      \pgfmathtruncatemacro{\odd}{mod(\i,2)}
+      \ifnum\i=0 \node[num] (n0) {$\t$};
+      \else\pgfmathtruncatemacro{\p}{\i-1}
+        \ifnum\odd=1 \node[fm, right=4pt of n\p] (n\i) {$\t$};
+        \else \node[num, right=4pt of n\p] (n\i) {$\t$};\fi
+      \fi}
+  \end{tikzpicture}}
+% single machine with label
+\newcommand{\machine}[2]{\textbf{#1}\; \tikz[baseline=-0.6ex]\node[fm]{$#2$};}
+\newcommand{\machinetwo}[3]{\textbf{#1}\; \tikz[baseline=-0.6ex]{\node[fm](a){$#2$}; \node[fm, right=3pt of a]{$#3$};}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\textbf{Function Machines: Extension}}\par\smallskip
+  Name: \underline{\hspace{6cm}} \qquad Date: \underline{\hspace{3cm}}
+\end{center}
+
+% =====================================================================
+\sect{1. Combining machines}
+
+\Q Here are two machines. \qquad \machine{A}{\times 3} \qquad \machine{B}{+4}
+\begin{enumerate}[label=(\alph*),itemsep=0.8em]
+  \item Put $5$ through machine A, then machine B. \hfill\fmchain{5, \times 3, \bx, +4, \bx}
+  \item Put $5$ through machine B, then machine A. \hfill\fmchain{5, +4, \bx, \times 3, \bx}
+  \item Does the order of the machines matter? Explain. \gap\gap\gap
+\end{enumerate}
+
+\Q Each pair of machines can be replaced by \textbf{one} machine. Write the single machine.
+
+\smallskip
+{\renewcommand{\arraystretch}{2.6}
+\begin{tabular}{@{}l l@{\hspace{1.5cm}}l l@{}}
+(a) & \machinetwo{}{+7}{-3} \;$=$\; \bx &
+(b) & \machinetwo{}{\times 6}{\div 2} \;$=$\; \bx \\
+(c) & \machinetwo{}{\times 4}{\times 5} \;$=$\; \bx &
+(d) & \machinetwo{}{\div 2}{\times 10} \;$=$\; \bx
+\end{tabular}}
+
+\smallskip
+(e) What happens to a number that goes through \machinetwo{}{-8}{+8} ? \gap\gap
+
+\Q A number is fed through the \textbf{same} machine several times.
+\begin{enumerate}[label=(\alph*),itemsep=0.8em]
+  \item $3$ goes through \tikz[baseline=-0.6ex]\node[fm]{$\times 2$}; three times. What comes out? \gap
+  \item Which single machine does the same as \tikz[baseline=-0.6ex]\node[fm]{$\times 2$}; three times? \gap
+  \item Which single machine does the same as \tikz[baseline=-0.6ex]\node[fm]{$+5$}; four times? \gap
+\end{enumerate}
+
+\Q The double machine \machinetwo{}{+3}{\times 2} is used three times in a row, starting with $1$.
+
+\smallskip
+\hspace*{1cm}$1 \;\longrightarrow\; \bx \;\longrightarrow\; \bx \;\longrightarrow\; \bx$
+
+% =====================================================================
+\sect{2. Reversing machines}
+
+Remember: to reverse a machine, use the \textbf{inverse} operations, and undo the \textbf{last} step \textbf{first}.
+
+\Q A number went through \tikz[baseline=-0.6ex]\node[fm]{$\times 2$}; three times. The output was $56$. What was the original number?\\ \gap
+
+\Q A number went through \tikz[baseline=-0.6ex]\node[fm]{$+7$}; five times. The output was $40$. What was the original number? \gap
+
+\Q Write the reverse machine for \machinetwo{}{+5}{\times 2}.
+
+\smallskip
+\hspace*{1cm}\tikz[baseline=-0.6ex]{\node[rm, minimum height=1.9cm](a){\phantom{$\div 2$}}; \node[rm, right=3pt of a, minimum height=1.9cm]{\phantom{$\div 2$}};}
+\qquad Sam says the reverse is \machinetwo{}{-5}{\div 2}. Is Sam right? Test it with a number.
+
+\newpage
+
+\Q The double machine \machinetwo{}{\times 3}{-1} was used \textbf{twice}. The final output was $32$.
+
+\smallskip
+\hspace*{1cm}\fmchain{?, \times 3, , -1, \bx, \times 3, , -1, 32}
+
+\smallskip
+What was the original number? \gap \qquad Check your answer by putting it through the machines.
+
+\Q The double machine \machinetwo{}{\div 2}{+6} was used \textbf{three} times. The final output was $9$.
+What was the original number? \gap \qquad (Be careful: the answer might surprise you!)
+
+\Q The double machine \machinetwo{}{+4}{\times 5} was used \textbf{three} times. The final output was $870$.
+What was the original number? \gap
+
+\Q \textbf{Mystery machine.} A two-step machine \tikz[baseline=-0.6ex]{\node[fm](a){$\times\,?$}; \node[fm, right=3pt of a]{$+\,?$};} turns $2$ into $7$, and turns $5$ into $13$.
+\begin{enumerate}[label=(\alph*),itemsep=0.8em]
+  \item What are the two steps? \gap\gap
+  \item What does the machine do to $10$? \gap
+  \item The output is $51$. What was the input? \gap
+\end{enumerate}
+
+% =====================================================================
+\sect{3. Challenge}
+
+\Q The machine \machinetwo{}{\times 3}{+2} is used again and again, starting with $1$:
+\[
+  1 \;\longrightarrow\; 5 \;\longrightarrow\; 17 \;\longrightarrow\; \underline{\hspace{1.2cm}} \;\longrightarrow\; \underline{\hspace{1.2cm}}
+\]
+Add $1$ to each output. What do you notice? Can you explain why? \par\medskip
+\underline{\hspace{\linewidth}}\par\bigskip\underline{\hspace{\linewidth}}
+
+\Q A number goes into \machinetwo{}{\times 2}{-3} and comes out \textbf{exactly the same}. What is the number? \gap
+
+Can you find a number that comes out the same from \machinetwo{}{\times 4}{-9} ? \gap
+
+\Q The machine \machinetwo{}{\times 5}{-2} was used \textbf{four} times. The final output was $938$.
+What was the original number? Show each step of the reverse. \par\medskip
+\underline{\hspace{\linewidth}}\par\bigskip\underline{\hspace{\linewidth}}
+
+\Q Make up your own puzzle: choose a double machine and a starting number, and put it through the machine
+\textbf{three} times. Give a partner only the machine and the final output. Can they find your starting number?
+
+% =====================================================================
+\newpage
+\begin{center}{\LARGE\textbf{Function Machines: Extension, answers}}\end{center}
+\bigskip
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}l p{15cm}@{}}
+\textbf{Q1} & (a) $15$, $19$ \quad (b) $9$, $27$ \quad (c) Yes: the order changes the answer. \\
+\textbf{Q2} & (a) $+4$ \quad (b) $\times 3$ \quad (c) $\times 20$ \quad (d) $\times 5$ \quad (e) It comes out unchanged: $-8$ and $+8$ undo each other. \\
+\textbf{Q3} & (a) $24$ \quad (b) $\times 8$ \quad (c) $+20$ \\
+\textbf{Q4} & $8$, \; $22$, \; $50$ \\
+\textbf{Q5} & $56 \div 2 \div 2 \div 2 = 7$ \\
+\textbf{Q6} & $40 - 7 - 7 - 7 - 7 - 7 = 5$ \\
+\textbf{Q7} & $\div 2$, then $-5$. \; Sam is wrong: e.g.\ $3 \to 8 \to 16$, but $16 - 5 = 11$, $11 \div 2 = 5.5$, not $3$. \\
+\textbf{Q8} & $32 + 1 = 33$, $33 \div 3 = 11$; \; $11 + 1 = 12$, $12 \div 3 = 4$. \; The original number was $4$. \\
+\textbf{Q9} & $9 \to 6 \to 0 \to -12$ (subtract $6$, then $\times 2$, three times). The original number was $-12$. \\
+\textbf{Q10} & $870 \to 170 \to 30 \to 2$ ($\div 5$, then $-4$, three times). The original number was $2$. \\
+\textbf{Q11} & (a) $\times 2$, then $+3$ \quad (b) $23$ \quad (c) $(51 - 3) \div 2 = 24$ \\
+\textbf{Q12} & $53$, $161$. \; Adding $1$ gives $2, 6, 18, 54, 162$: each is $3$ times the one before. \\
+ & (If an output is $n$, the next is $3n + 2$, and $3n + 2 + 1 = 3(n + 1)$.) \\
+\textbf{Q13} & $3$ \; ($3 \times 2 - 3 = 3$). \quad For $\times 4$ then $-9$: \; $3$ \; ($3 \times 4 - 9 = 3$). \\
+\textbf{Q14} & $938 \to 188 \to 38 \to 8 \to 2$ ($+2$, then $\div 5$, four times). The original number was $2$. \\
+\textbf{Q15} & Answers will vary.
+\end{tabular}
+
+\end{document}
