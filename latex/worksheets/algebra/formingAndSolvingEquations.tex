@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[italic]{mathastext}
+\usepackage{enumitem,array,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.arrows,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{head}{RGB}{179,27,27}
+\definecolor{ans}{RGB}{0,140,60}
+\newcommand{\A}[1]{\textcolor{ans}{#1}}
+\newcommand{\key}[1]{\textbf{#1}}
+\definecolor{fwd}{RGB}{197,224,180}
+\definecolor{rev}{RGB}{248,203,173}
+\tikzset{fm/.style={draw, thick, fill=fwd, single arrow, single arrow head extend=3pt, minimum height=1.5cm, minimum width=0.8cm, inner sep=2pt, font=\large},
+  rm/.style={draw, thick, fill=rev, single arrow, shape border rotate=180, single arrow head extend=3pt, minimum height=1.5cm, minimum width=0.8cm, inner sep=2pt, font=\large},
+  num/.style={font=\large, minimum width=0.9cm}}
+\newcommand{\fmchain}[1]{%
+  \begin{tikzpicture}[baseline=(n0.base)]
+    \foreach \t [count=\i from 0] in {#1}{
+      \pgfmathtruncatemacro{\odd}{mod(\i,2)}
+      \ifnum\i=0 \node[num] (n0) {$\t$};
+      \else\pgfmathtruncatemacro{\p}{\i-1}
+        \ifnum\odd=1 \node[fm, right=4pt of n\p] (n\i) {$\t$};
+        \else \node[num, right=4pt of n\p] (n\i) {$\t$};\fi
+      \fi}
+  \end{tikzpicture}}
+\newcommand{\revblank}[1]{\tikz[baseline=-0.6ex]{\node[num](a){\framebox[0.8cm]{\rule{0pt}{0.45cm}}}; \node[rm, right=4pt of a](b){\phantom{$\div 2$}}; \node[num, right=4pt of b](c){\framebox[0.8cm]{\rule{0pt}{0.45cm}}}; \node[rm, right=4pt of c](d){\phantom{$\div 2$}}; \node[num, right=4pt of d]{$#1$};}}
+\newcommand{\partsblank}[3]{%
+  \begin{tikzpicture}[baseline=(v.base),
+      part/.style={inner xsep=0pt, inner ysep=2pt, text=red!70!black, font=\Huge, text height=0.75em, text depth=0.25em},
+      lab/.style={draw=black, minimum width=3.0cm, minimum height=0.75cm},
+      arr/.style={-{Stealth[length=6pt]}, red!70!black, thick, shorten >=3pt}]
+    \node[part] (c) {$#1$};
+    \node[part, anchor=base west] (v) at (c.base east) {$#2$};
+    \node[part, anchor=base west] (k) at ([xshift=8pt]v.base east) {$#3$};
+    \node[lab, anchor=east] (cl) at ([xshift=-1.0cm]c.west) {}; \draw[arr] (cl.east) -- (c.west);
+    \node[lab] (vl) at ([yshift=1.1cm]v.north) {}; \draw[arr] (vl.south) -- (v.north);
+    \node[lab, anchor=west] (kl) at ([xshift=1.0cm]k.east) {}; \draw[arr] (kl.west) -- (k.east);
+    \draw[decorate, decoration={brace, mirror, amplitude=6pt, raise=2pt}, red!70!black, thick] (c.south west) -- (k.south east) node[midway, below=12pt, lab] {};
+  \end{tikzpicture}}
+\newcounter{qn}
+\newcommand{\Q}{\par\medskip\stepcounter{qn}\textbf{Q\arabic{qn}.}\;}
+\newcommand{\sect}[1]{\par\bigskip{\large\textbf{\textcolor{head}{#1}}}\par\smallskip}
+\begin{document}
+\begin{center}
+  {\LARGE\textbf{Forming and Solving Equations}}\par\smallskip
+  Name: \underline{\hspace{6cm}} \qquad Date: \underline{\hspace{3cm}}
+\end{center}
+\sect{1. Starter}
+\Q Label each part: \textbf{coefficient}, \textbf{variable}, \textbf{constant}, \textbf{expression}.\par\medskip\hspace*{3cm}\partsblank{7}{k}{-2}\par\medskip
+\Q Simplify.\par\smallskip\begin{tabular}{@{}p{5.80cm}p{5.80cm}p{5.80cm}@{}}
+(a)\; $y \times  y$ \underline{\hspace{1.6cm}} & (b)\; $p \times  p \times  p$ \underline{\hspace{1.6cm}} & (c)\; $3a \times  4a$ \underline{\hspace{1.6cm}} \\[1.3em]
+(d)\; $2m \times  5$ \underline{\hspace{1.6cm}} & (e)\; $6x + 3x - 2x$ \underline{\hspace{1.6cm}} & (f)\; $a + a + a$ \underline{\hspace{1.6cm}} \\[1.3em]
+\end{tabular}
+\Q If $x = 3$ and $y = 5$, work out:\par\smallskip\begin{tabular}{@{}p{4.35cm}p{4.35cm}p{4.35cm}p{4.35cm}@{}}
+(a)\; $4x + 1$ \underline{\hspace{1.2cm}} & (b)\; $xy$ \underline{\hspace{1.2cm}} & (c)\; $y^2$ \underline{\hspace{1.2cm}} & (d)\; $2x + 3y$ \underline{\hspace{1.2cm}} \\[1.3em]
+\end{tabular}
+\sect{2. What does = mean?}
+\Q True or false? Write \textbf{T} or \textbf{F}.\par\smallskip\begin{tabular}{@{}p{5.80cm}p{5.80cm}p{5.80cm}@{}}
+(a)\; $8 + 5 = 6 + 7$ \framebox[0.8cm]{\rule{0pt}{0.45cm}} & (b)\; $20 = 4 \times  5$ \framebox[0.8cm]{\rule{0pt}{0.45cm}} & (c)\; $9 + 1 = 10 + 3$ \framebox[0.8cm]{\rule{0pt}{0.45cm}} \\[1.3em]
+(d)\; $15 - 6 = 3 \times  3$ \framebox[0.8cm]{\rule{0pt}{0.45cm}} & (e)\; $4 + 4 = 8 + 4$ \framebox[0.8cm]{\rule{0pt}{0.45cm}} & (f)\; $100 = 100$ \framebox[0.8cm]{\rule{0pt}{0.45cm}} \\[1.3em]
+\end{tabular}
+\Q Write the missing number in each box.\par\smallskip\begin{tabular}{@{}p{5.80cm}p{5.80cm}p{5.80cm}@{}}
+(a)\; $12 + 5 = \square  + 9$  & (b)\; $24 = 6 \times  \square $  & (c)\; $3 \times  8 = \square  \times  4$  \\[1.3em]
+(d)\; $50 - \square  = 30 + 5$  & (e)\; $\square  + 13 = 20 + 2$  & (f)\; $7 \times  \square  = 49 - 7$  \\[1.3em]
+\end{tabular}
+\sect{3. Reverse function machines}
+\Q Draw the reverse machine and find $n$. Remember: undo the \textbf{last} step \textbf{first}.\par\medskip\begin{tabular}{@{}l l l@{}}
+(a) & \fmchain{n, \times 3, , +4, 19} & $n = $ \underline{\hspace{1.5cm}} \\[0.3em]
+ & \revblank{19} & \\[1.2em]
+(b) & \fmchain{n, \div 2, , -6, 4} & $n = $ \underline{\hspace{1.5cm}} \\[0.3em]
+ & \revblank{4} & \\[1.2em]
+(c) & \fmchain{n, +5, , \times 2, 30} & $n = $ \underline{\hspace{1.5cm}} \\[0.3em]
+ & \revblank{30} &
+\end{tabular}
+\sect{4. One-step equations: form and solve}
+\Q Solve each equation, or write an equation and solve it.
+\begin{enumerate}[label=(\alph*),itemsep=1.25em]
+  \item Solve  $x + 11 = 30$.
+  \item I think of a number and subtract $6$. I get $14$.
+  \item Solve  $7n = 56$.
+  \item Write an equation for this machine and solve it: \fmchain{n, \div 5, 9}
+  \item I think of a number and multiply it by $4$. I get $2$.
+  \item Solve  $12 = k + 4$.
+  \item Solve  $20p = 5$.
+  \item I think of a number and add $3.5$. I get $10$.
+\end{enumerate}
+\sect{5. Reverse BIDMAS}
+\Q For each equation, write the operation you undo \textbf{first} and \textbf{second}, then solve it.\par\medskip{\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|l|p{3.2cm}|p{3.2cm}|p{3.2cm}|}\hline
+\textbf{Equation} & \textbf{Undo first} & \textbf{Undo second} & \textbf{Solution} \\\hline
+$2x + 7 = 19$ & & & \\\hline
+$3y - 4 = 26$ & & & \\\hline
+$\dfrac{k}{2} + 5 = 11$ & & & \\\hline
+$\dfrac{m}{4} - 3 = 2$ & & & \\\hline
+\end{tabular}}
+\sect{6. Two-step equations: form and solve}
+\Q Solve each equation, or write an equation and solve it. Show your steps.
+\begin{enumerate}[label=(\alph*),itemsep=1.6em]
+  \item Solve  $5n + 12 = 47$.
+  \item I think of a number, double it and add $11$. I get $35$.
+  \item Solve  $4a - 9 = 3$.
+  \item I think of a number, multiply it by $3$ and subtract $7$. I get $20$.
+  \item Write an equation for this machine and solve it: \fmchain{n, \times 6, , +1, 4}
+  \item I think of a number, halve it and add $4$. I get $13$.
+  \item Solve  $9 = 2x - 7$.
+  \item I think of a number, multiply it by $5$ and subtract $12$. I get $0$.
+\end{enumerate}
+\newpage
+\sect{7. Angles}
+\Q Write an equation and solve it to find $x$. \textit{(Angles on a straight line and angles in a triangle add up to $180^\circ$.)}\par\medskip\begin{tabular}{@{}c c c@{}}
+(a) \begin{tikzpicture}[scale=1.000, every node/.style={font=\Large}]
+  \draw[red!70!black, thick] (0.000,0.000) ++(75.00:0.42) arc[start angle=75.00, end angle=180.00, radius=0.42];
+  \draw[red!70!black, thick] (0.000,0.000) ++(0.00:0.42) arc[start angle=0.00, end angle=75.00, radius=0.42];
+  \draw[very thick] (-2.200,0.000) -- (2.200,0.000);
+  \draw[very thick] (0.000,0.000) -- (0.541,2.019);
+  \node at (-0.511,0.666) {$x$};
+  \node at (0.777,0.597) {$75^\circ $};
+  \node[anchor=north east, inner sep=1pt, font=\scriptsize\itshape, text=gray] at (2.500,-0.300) {Not drawn to scale};
+\end{tikzpicture} & (b) \begin{tikzpicture}[scale=1.000, every node/.style={font=\Large}]
+  \draw[red!70!black, thick] (0.000,0.000) ++(115.00:0.42) arc[start angle=115.00, end angle=180.00, radius=0.42];
+  \draw[red!70!black, thick] (0.000,0.000) ++(50.00:0.42) arc[start angle=50.00, end angle=115.00, radius=0.42];
+  \draw[red!70!black, thick] (0.000,0.000) ++(0.00:0.54) arc[start angle=0.00, end angle=50.00, radius=0.54];
+  \draw[very thick] (-2.200,0.000) -- (2.200,0.000);
+  \draw[very thick] (0.000,0.000) -- (1.343,1.601);
+  \draw[very thick] (0.000,0.000) -- (-0.883,1.894);
+  \node at (-0.708,0.451) {$x$};
+  \node at (0.110,0.833) {$x$};
+  \node at (0.888,0.414) {$50^\circ $};
+  \node[anchor=north east, inner sep=1pt, font=\scriptsize\itshape, text=gray] at (2.500,-0.300) {Not drawn to scale};
+\end{tikzpicture} & (c) \begin{tikzpicture}[scale=1.087, every node/.style={font=\Large}]
+  \draw[red!70!black, thick] (0.000,0.000) ++(0.00:0.50) arc[start angle=0.00, end angle=55.00, radius=0.50];
+  \draw[red!70!black, thick] (4.000,0.000) ++(145.00:0.82) arc[start angle=145.00, end angle=180.00, radius=0.82];
+  \draw[red!70!black, thick] (1.316,1.879) ++(-125.00:0.42) arc[start angle=-125.00, end angle=-35.00, radius=0.42];
+  \draw[very thick] (0.000,0.000) -- (4.000,0.000);
+  \draw[very thick] (4.000,0.000) -- (1.316,1.879);
+  \draw[very thick] (1.316,1.879) -- (0.000,0.000);
+  \node at (0.745,0.388) {$x$};
+  \node at (2.646,0.427) {$35^\circ $};
+  \node at (1.486,0.914) {$90^\circ $};
+  \node[anchor=north east, inner sep=1pt, font=\scriptsize\itshape, text=gray] at (4.300,-0.300) {Not drawn to scale};
+\end{tikzpicture} \\[0.4em]
+\underline{\hspace{4.5cm}} & \underline{\hspace{4.5cm}} & \underline{\hspace{4.5cm}} \\[1.2em]
+(d) \begin{tikzpicture}[scale=0.422, every node/.style={font=\Large}]
+  \draw[red!70!black, thick] (0.000,0.000) ++(0.00:0.42) arc[start angle=0.00, end angle=75.00, radius=0.42];
+  \draw[red!70!black, thick] (4.000,0.000) ++(105.00:0.42) arc[start angle=105.00, end angle=180.00, radius=0.42];
+  \draw[red!70!black, thick] (2.000,7.464) ++(-105.00:0.90) arc[start angle=-105.00, end angle=-75.00, radius=0.90];
+  \draw[very thick] (0.000,0.000) -- (4.000,0.000);
+  \draw[very thick] (4.000,0.000) -- (2.000,7.464);
+  \draw[very thick] (2.000,7.464) -- (0.000,0.000);
+  \node at (0.666,0.511) {$x$};
+  \node at (3.334,0.511) {$x$};
+  \node at (2.000,5.964) {$30^\circ $};
+  \node[anchor=north east, inner sep=1pt, font=\scriptsize\itshape, text=gray] at (4.300,-0.300) {Not drawn to scale};
+\end{tikzpicture} & (e) \begin{tikzpicture}[scale=1.000, every node/.style={font=\Large}]
+  \draw[red!70!black, thick] (0.000,0.000) ++(45.00:0.42) arc[start angle=45.00, end angle=180.00, radius=0.42];
+  \draw[red!70!black, thick] (0.000,0.000) ++(0.00:0.60) arc[start angle=0.00, end angle=45.00, radius=0.60];
+  \draw[very thick] (-2.200,0.000) -- (2.200,0.000);
+  \draw[very thick] (0.000,0.000) -- (1.478,1.478);
+  \node at (-0.348,0.841) {$3x$};
+  \node at (0.924,0.383) {$45^\circ $};
+  \node[anchor=north east, inner sep=1pt, font=\scriptsize\itshape, text=gray] at (2.500,-0.300) {Not drawn to scale};
+\end{tikzpicture} & (f) \begin{tikzpicture}[scale=0.965, every node/.style={font=\Large}]
+  \draw[red!70!black, thick] (0.000,0.000) ++(0.00:0.42) arc[start angle=0.00, end angle=80.00, radius=0.42];
+  \draw[red!70!black, thick] (4.000,0.000) ++(140.00:0.74) arc[start angle=140.00, end angle=180.00, radius=0.74];
+  \draw[red!70!black, thick] (0.516,2.924) ++(-100.00:0.42) arc[start angle=-100.00, end angle=-40.00, radius=0.42];
+  \draw[very thick] (0.000,0.000) -- (4.000,0.000);
+  \draw[very thick] (4.000,0.000) -- (0.516,2.924);
+  \draw[very thick] (0.516,2.924) -- (0.000,0.000);
+  \node at (0.697,0.585) {$2x$};
+  \node at (2.835,0.424) {$x$};
+  \node at (0.851,2.003) {$60^\circ $};
+  \node[anchor=north east, inner sep=1pt, font=\scriptsize\itshape, text=gray] at (4.300,-0.300) {Not drawn to scale};
+\end{tikzpicture} \\[0.4em]
+\underline{\hspace{4.5cm}} & \underline{\hspace{4.5cm}} & \underline{\hspace{4.5cm}}
+\end{tabular}
+\Q A triangle has angles of $x + 10$, $x$ and $50^\circ$. Write an equation and find all three angles. \hfill\begin{tikzpicture}[scale=0.701, every node/.style={font=\Large}]
+  \draw[red!70!black, thick] (0.000,0.000) ++(0.00:0.42) arc[start angle=0.00, end angle=70.00, radius=0.42];
+  \draw[red!70!black, thick] (4.000,0.000) ++(120.00:0.42) arc[start angle=120.00, end angle=180.00, radius=0.42];
+  \draw[red!70!black, thick] (1.547,4.249) ++(-110.00:0.58) arc[start angle=-110.00, end angle=-60.00, radius=0.58];
+  \draw[very thick] (0.000,0.000) -- (4.000,0.000);
+  \draw[very thick] (4.000,0.000) -- (1.547,4.249);
+  \draw[very thick] (1.547,4.249) -- (0.000,0.000);
+  \node at (0.860,0.602) {$x + 10$};
+  \node at (3.273,0.420) {$x$};
+  \node at (1.632,3.273) {$50^\circ $};
+  \node[anchor=north east, inner sep=1pt, font=\scriptsize\itshape, text=gray] at (4.300,-0.300) {Not drawn to scale};
+\end{tikzpicture}
+\Q Equal angles on a straight line.
+\begin{enumerate}[label=(\alph*),itemsep=0.9em]
+  \item $6$ equal angles make a straight line. How big is each one? \hfill\underline{\hspace{2cm}}
+  \item $20$ equal angles make a straight line. How big is each one? \hfill\underline{\hspace{2cm}}
+  \item $180$ equal angles make a straight line. How big is each one? \hfill\underline{\hspace{2cm}}
+  \item $360$ equal angles make a straight line. How big is each one? \hfill\underline{\hspace{2cm}}
+  \item $1000$ equal angles make a straight line. How big is each one? \hfill\underline{\hspace{2cm}}
+  \item Each angle is $4^\circ$. How many equal angles make a straight line? \hfill\underline{\hspace{2cm}}
+  \item Each angle is $0.1^\circ$. How many equal angles make a straight line? \hfill\underline{\hspace{2cm}}
+  \item Can a straight line be split exactly into equal angles of $7^\circ$? Explain. \par\underline{\hspace{\linewidth}}
+\end{enumerate}
+\sect{8. Ages and money}
+\Q For each problem, choose a letter, write an equation and solve it.
+\begin{enumerate}[label=(\alph*),itemsep=1.6em]
+  \item In $8$ years' time Ravi will be $21$. How old is he now?
+  \item Zara is $4$ times as old as her cousin. Their ages add up to $35$. How old is each of them?
+  \item Mum is $26$ years older than Lily. Their ages add up to $50$. How old is Lily?
+  \item $5$ apples and a \pounds 2 drink cost \pounds 4.50 altogether. How much is one apple?
+  \item A taxi charges \pounds 3, plus \pounds 2 for every mile. A journey costs \pounds 19. How many miles was it?
+  \item Sara has \pounds 5 more than Tom. Together they have \pounds 37. How much does each of them have?
+\end{enumerate}
+\newpage
+\sect{9. Challenge}
+\Q \textbf{Ancient Egypt (c.~1650 BC).} From the Rhind Papyrus: “A quantity and its seventh together make $19$.” What is the quantity? \textit{Hint: $x + \frac{x}{7}$ is the same as $\frac{8x}{7}$.}\par\vspace{1.5cm}
+\Q \textbf{Robert Recorde (1557).} The first equation ever written with an equals sign was $14x + 15 = 71$. Solve it.\par\vspace{1.5cm}
+\Q \textbf{Diophantus’ riddle.} “Diophantus spent $\frac{1}{6}$ of his life as a boy, and $\frac{1}{12}$ more as a youth. After $\frac{1}{7}$ more of his life he married. $5$ years later his son was born. His son lived to half his father’s age. Diophantus died $4$ years after his son.” How old was Diophantus when he died? \textit{Hint: try numbers that $6$, $12$, $7$ and $2$ all divide into.}\par\vspace{1.5cm}
+\Q In $10$ years’ time, Kim will be \textbf{twice} as old as she is now. How old is Kim?\par\vspace{1.5cm}
+\Q Four angles meet at a point, so they add up to $360^\circ$. The angles are $x$, $2x$, $3x$ and $90^\circ$. Find $x$.\par\vspace{1.5cm}
+\Q The angles of a triangle are $x$, $x + 10$ and $x + 20$. Find all three angles.\par\vspace{1.5cm}
+\Q I think of a number. If I double it and add $10$, I get the \textbf{same} answer as when I multiply it by $4$ and subtract $2$. What is my number?\par\vspace{1.5cm}
+\Q Three \textbf{consecutive even} numbers add up to $54$. What are they?\par\vspace{1.5cm}
+\Q Ann has \pounds 3 more than Bob. Cat has twice as much as Ann. Altogether they have \pounds 45. How much does Bob have?\par\vspace{1.5cm}
+\Q The same number goes in every box:\; $\square + \square + \square = \square + 12$. What is the number?
+\newpage
+\begin{center}{\LARGE\textbf{Forming and Solving Equations: answers}}\end{center}
+\bigskip
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}l p{16cm}@{}}
+
+\textbf{Q1} & coefficient $7$, variable $k$, constant $-2$, expression $7k - 2$ \\
+\textbf{Q2} & (a) $y^2$ \; (b) $p^3$ \; (c) $12a^2$ \; (d) $10m$ \; (e) $7x$ \; (f) $3a$ \\
+\textbf{Q3} & (a) $13$ \; (b) $15$ \; (c) $25$ \; (d) $21$ \\
+\textbf{Q4} & T, T, F, T, F, T \\
+\textbf{Q5} & (a) $8$ \; (b) $4$ \; (c) $6$ \; (d) $15$ \; (e) $9$ \; (f) $6$ \\
+\textbf{Q6} & (a) $19 \to {-4} \to 15 \to {\div 3} \to 5$ \; (b) $4 \to {+6} \to 10 \to {\times 2} \to 20$ \; (c) $30 \to {\div 2} \to 15 \to {-5} \to 10$ \\
+\textbf{Q7} & (a) $19$ \; (b) $n - 6 = 14$, $20$ \; (c) $8$ \; (d) $\frac{n}{5} = 9$, $45$ \; (e) $4n = 2$, $0.5$ \; (f) $8$ \; (g) $0.25$ \; (h) $n + 3.5 = 10$, $6.5$ \\
+\textbf{Q8} & $-7$, $\div 2$, $x = 6$; \; $+4$, $\div 3$, $y = 10$; \; $-5$, $\times 2$, $k = 12$; \; $+3$, $\times 4$, $m = 20$ \\
+\textbf{Q9} & (a) $7$ \; (b) $2n + 11 = 35$, $12$ \; (c) $3$ \; (d) $3n - 7 = 20$, $9$ \; (e) $6n + 1 = 4$, $0.5$ \; (f) $\frac{n}{2} + 4 = 13$, $18$ \; (g) $8$ \; (h) $5n - 12 = 0$, $2.4$ \\
+\textbf{Q10} & (a) $x + 75 = 180$, $x = 105^\circ$ \; (b) $2x + 50 = 180$, $x = 65^\circ$ \; (c) $x + 125 = 180$, $x = 55^\circ$ \\
+ & (d) $2x + 30 = 180$, $x = 75^\circ$ \; (e) $3x + 45 = 180$, $x = 45^\circ$ \; (f) $3x + 60 = 180$, $x = 40^\circ$ \\
+\textbf{Q11} & $2x + 60 = 180$, $x = 60$: the angles are $70^\circ$, $60^\circ$ and $50^\circ$ \\
+\textbf{Q12} & (a) $30^\circ$ \; (b) $9^\circ$ \; (c) $1^\circ$ \; (d) $0.5^\circ$ \; (e) $0.18^\circ$ \; (f) $45$ \; (g) $1800$ \; (h) No: $180 \div 7 = 25.7\ldots$, not a whole number \\
+\textbf{Q13} & (a) $r + 8 = 21$, $13$ \; (b) $c + 4c = 35$, cousin $7$, Zara $28$ \; (c) $l + l + 26 = 50$, Lily $12$ \\
+ & (d) $5a + 2 = 4.5$, \pounds 0.50 \; (e) $2m + 3 = 19$, $8$ miles \; (f) $t + t + 5 = 37$, Tom \pounds 16, Sara \pounds 21 \\
+\textbf{Q14} & $\frac{8x}{7} = 19$, so $x = \frac{133}{8} = 16\frac{5}{8} = 16.625$ \\
+\textbf{Q15} & $14x = 56$, $x = 4$ \\
+\textbf{Q16} & $84$ years \; ($14 + 7 + 12 + 5 + 42 + 4 = 84$) \\
+\textbf{Q17} & $k + 10 = 2k$, so Kim is $10$ \\
+\textbf{Q18} & $6x + 90 = 360$, $x = 45^\circ$ \\
+\textbf{Q19} & $3x + 30 = 180$, $x = 50$: $50^\circ$, $60^\circ$, $70^\circ$ \\
+\textbf{Q20} & $2n + 10 = 4n - 2$, so $12 = 2n$, $n = 6$ \\
+\textbf{Q21} & $n + (n + 2) + (n + 4) = 54$, $3n + 6 = 54$: $16$, $18$, $20$ \\
+\textbf{Q22} & Bob $b$, Ann $b + 3$, Cat $2b + 6$: $4b + 9 = 45$, Bob has \pounds 9 \\
+\textbf{Q23} & $3n = n + 12$, so $2n = 12$, $n = 6$ \\
+
+\end{tabular}
+\end{document}
