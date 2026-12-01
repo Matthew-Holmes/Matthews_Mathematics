@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[italic]{mathastext}
+\usepackage{enumitem,array,xcolor}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+
+\definecolor{head}{RGB}{179,27,27}
+\definecolor{ans}{RGB}{0,140,60}
+\newcommand{\A}[1]{\textcolor{ans}{#1}}
+\newcommand{\ans}[1]{\textcolor{ans}{\textbf{#1}}}
+\newcommand{\sect}[1]{\par\bigskip{\large\textbf{\textcolor{head}{#1}}}\par\smallskip}
+\newcommand{\Q}[1]{\par\medskip\noindent\textbf{Q#1.}\ }
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\textbf{Forming and Solving Equations}}\par\smallskip
+  {\large\textbf{Worked Solutions}}
+\end{center}
+
+\sect{1. Starter}
+
+\Q{1} In \(7k-2\), the \(7\) multiplies the variable \(k\), and \(-2\) is the constant term. The whole \(7k-2\) is an expression.
+\[
+\text{coefficient}=\A{7},\qquad
+\text{variable}=\A{k},\qquad
+\text{constant}=\A{-2},\qquad
+\text{expression}=\A{7k-2}.
+\]
+
+\Q{2}
+\begin{enumerate}[label=(\alph*),itemsep=0.3em]
+  \item \(y\times y=\A{y^2}\).
+  \item \(p\times p\times p=\A{p^3}\).
+  \item \(3a\times 4a=3\cdot4\cdot a\cdot a=\A{12a^2}\).
+  \item \(2m\times 5=2\cdot5\cdot m=\A{10m}\).
+  \item \(6x+3x-2x=(6+3-2)x=\A{7x}\).
+  \item \(a+a+a=1a+1a+1a=\A{3a}\).
+\end{enumerate}
+
+\Q{3} Given \(x=3\) and \(y=5\):
+\begin{enumerate}[label=(\alph*),itemsep=0.3em]
+  \item \(4x+1=4(3)+1=12+1=\A{13}\).
+  \item \(xy=3\times5=\A{15}\).
+  \item \(y^2=5^2=\A{25}\).
+  \item \(2x+3y=2(3)+3(5)=6+15=\A{21}\).
+\end{enumerate}
+
+\sect{2. What does \(=\) mean?}
+
+\Q{4}
+\begin{enumerate}[label=(\alph*),itemsep=0.3em]
+  \item \(8+5=13\) and \(6+7=13\), so the statement is \ans{T}.
+  \item \(4\times5=20\), so \(20=4\times5\) is \ans{T}.
+  \item \(9+1=10\), but \(10+3=13\), so the statement is \ans{F}.
+  \item \(15-6=9\) and \(3\times3=9\), so the statement is \ans{T}.
+  \item \(4+4=8\), but \(8+4=12\), so the statement is \ans{F}.
+  \item \(100=100\), so the statement is \ans{T}.
+\end{enumerate}
+
+\Q{5}
+\begin{enumerate}[label=(\alph*),itemsep=0.3em]
+  \item \(12+5=17\), so \(\square+9=17\). Hence \(\square=17-9=\A{8}\).
+  \item \(24=6\times\square\), so \(\square=24\div6=\A{4}\).
+  \item \(3\times8=24\), so \(\square\times4=24\). Hence \(\square=24\div4=\A{6}\).
+  \item \(30+5=35\), so \(50-\square=35\). Hence \(\square=50-35=\A{15}\).
+  \item \(20+2=22\), so \(\square+13=22\). Hence \(\square=22-13=\A{9}\).
+  \item \(49-7=42\), so \(7\times\square=42\). Hence \(\square=42\div7=\A{6}\).
+\end{enumerate}
+
+\sect{3. Reverse function machines}
+
+\Q{6} Remember to undo the last operation first.
+\begin{enumerate}[label=(\alph*),itemsep=0.8em]
+  \item Forward: \(n\mapsto 3n\mapsto 3n+4=19\). Reverse: subtract \(4\), then divide by \(3\).
+  \[
+  19-4=15,\qquad 15\div3=5,
+  \]
+  so \ans{\(n=5\)}. Reverse machine: \(19\to -4\to 15\to \div3\to 5\).
+
+  \item Forward: \(n\mapsto \frac n2\mapsto \frac n2-6=4\). Reverse: add \(6\), then multiply by \(2\).
+  \[
+  4+6=10,\qquad 10\times2=20,
+  \]
+  so \ans{\(n=20\)}. Reverse machine: \(4\to +6\to 10\to \times2\to 20\).
+
+  \item Forward: \(n\mapsto n+5\mapsto 2(n+5)=30\). Reverse: divide by \(2\), then subtract \(5\).
+  \[
+  30\div2=15,\qquad 15-5=10,
+  \]
+  so \ans{\(n=10\)}. Reverse machine: \(30\to \div2\to 15\to -5\to 10\).
+\end{enumerate}
+
+\sect{4. One-step equations: form and solve}
+
+\Q{7}
+\begin{enumerate}[label=(\alph*),itemsep=0.5em]
+  \item \(x+11=30\Rightarrow x=30-11=\A{19}\).
+  \item Let the number be \(n\). Then \(n-6=14\), so \(n=14+6=\A{20}\).
+  \item \(7n=56\Rightarrow n=56\div7=\A{8}\).
+  \item The machine gives \(\frac n5=9\). Thus \(n=9\times5=\A{45}\).
+  \item Let the number be \(n\). Then \(4n=2\), so \(n=2\div4=\A{0.5}\).
+  \item \(12=k+4\Rightarrow k=12-4=\A{8}\).
+  \item \(20p=5\Rightarrow p=5\div20=\A{0.25}\).
+  \item Let the number be \(n\). Then \(n+3.5=10\), so \(n=10-3.5=\A{6.5}\).
+\end{enumerate}
+
+\sect{5. Reverse BIDMAS}
+
+\Q{8}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|p{3.1cm}|p{3.1cm}|p{4.3cm}|}
+\hline
+\textbf{Equation} & \textbf{Undo first} & \textbf{Undo second} & \textbf{Solution} \\
+\hline
+\(2x+7=19\) & subtract \(7\) & divide by \(2\) & \(2x=12\Rightarrow x=\A{6}\) \\
+\hline
+\(3y-4=26\) & add \(4\) & divide by \(3\) & \(3y=30\Rightarrow y=\A{10}\) \\
+\hline
+\(\dfrac{k}{2}+5=11\) & subtract \(5\) & multiply by \(2\) & \(\dfrac{k}{2}=6\Rightarrow k=\A{12}\) \\
+\hline
+\(\dfrac{m}{4}-3=2\) & add \(3\) & multiply by \(4\) & \(\dfrac{m}{4}=5\Rightarrow m=\A{20}\) \\
+\hline
+\end{tabular}
+\end{center}
+
+\sect{6. Two-step equations: form and solve}
+
+\Q{9}
+\begin{enumerate}[label=(\alph*),itemsep=0.7em]
+  \item \(5n+12=47\Rightarrow 5n=47-12=35\Rightarrow n=35\div5=\A{7}\).
+  \item Let the number be \(n\). Double it and add \(11\):
+  \[
+  2n+11=35\Rightarrow 2n=24\Rightarrow n=24\div2=\A{12}.
+  \]
+  \item \(4a-9=3\Rightarrow 4a=3+9=12\Rightarrow a=12\div4=\A{3}\).
+  \item Let the number be \(n\). Multiply by \(3\), subtract \(7\):
+  \[
+  3n-7=20\Rightarrow 3n=27\Rightarrow n=27\div3=\A{9}.
+  \]
+  \item The machine gives \(6n+1=4\). Then
+  \[
+  6n=4-1=3\Rightarrow n=3\div6=\A{0.5}.
+  \]
+  \item Let the number be \(n\). Halve it and add \(4\):
+  \[
+  \frac n2+4=13\Rightarrow \frac n2=9\Rightarrow n=9\times2=\A{18}.
+  \]
+  \item \(9=2x-7\Rightarrow 9+7=2x\Rightarrow 16=2x\Rightarrow x=16\div2=\A{8}\).
+  \item Let the number be \(n\). Multiply by \(5\), subtract \(12\):
+  \[
+  5n-12=0\Rightarrow 5n=12\Rightarrow n=12\div5=\A{2.4}.
+  \]
+\end{enumerate}
+
+\sect{7. Angles}
+
+\Q{10}
+\begin{enumerate}[label=(\alph*),itemsep=0.5em]
+  \item Angles on a straight line add to \(180^\circ\):
+  \[
+  x+75=180\Rightarrow x=105^\circ.
+  \]
+  \item Angles on a straight line add to \(180^\circ\):
+  \[
+  x+x+50=180\Rightarrow 2x=130\Rightarrow x=\A{65^\circ}.
+  \]
+  \item Angles in a triangle add to \(180^\circ\):
+  \[
+  x+35+90=180\Rightarrow x+125=180\Rightarrow x=\A{55^\circ}.
+  \]
+  \item Angles in a triangle add to \(180^\circ\):
+  \[
+  x+x+30=180\Rightarrow 2x=150\Rightarrow x=\A{75^\circ}.
+  \]
+  \item Angles on a straight line add to \(180^\circ\):
+  \[
+  3x+45=180\Rightarrow 3x=135\Rightarrow x=\A{45^\circ}.
+  \]
+  \item Angles in a triangle add to \(180^\circ\):
+  \[
+  2x+x+60=180\Rightarrow 3x=120\Rightarrow x=\A{40^\circ}.
+  \]
+\end{enumerate}
+
+\Q{11} The triangle angles are \(x+10\), \(x\) and \(50^\circ\). Therefore
+\[
+(x+10)+x+50=180
+\Rightarrow 2x+60=180
+\Rightarrow 2x=120
+\Rightarrow x=60.
+\]
+The three angles are
+\[
+x+10=70^\circ,\qquad x=60^\circ,\qquad 50^\circ.
+\]
+So the angles are \ans{\(70^\circ,60^\circ,50^\circ\)}.
+
+\Q{12}
+\begin{enumerate}[label=(\alph*),itemsep=0.4em]
+  \item \(180^\circ\div6=\A{30^\circ}\).
+  \item \(180^\circ\div20=\A{9^\circ}\).
+  \item \(180^\circ\div180=\A{1^\circ}\).
+  \item \(180^\circ\div360=\A{0.5^\circ}\).
+  \item \(180^\circ\div1000=\A{0.18^\circ}\).
+  \item \(180^\circ\div4^\circ=\A{45}\) angles.
+  \item \(180^\circ\div0.1^\circ=\A{1800}\) angles.
+  \item No. The number of \(7^\circ\) angles needed would be
+  \[
+  180\div7=25\frac57,
+  \]
+  which is not a whole number. So a straight line cannot be split exactly into equal \(7^\circ\) angles.
+  \ans{No.}
+\end{enumerate}
+
+\sect{8. Ages and money}
+
+\Q{13}
+\begin{enumerate}[label=(\alph*),itemsep=0.6em]
+  \item Let Ravi's age now be \(r\). In \(8\) years he will be \(21\):
+  \[
+  r+8=21\Rightarrow r=21-8=\A{13}.
+  \]
+  Ravi is \(13\) years old.
+
+  \item Let the cousin's age be \(c\). Then Zara is \(4c\). Their ages add to \(35\):
+  \[
+  c+4c=35\Rightarrow 5c=35\Rightarrow c=7.
+  \]
+  Zara is \(4\times7=28\). So the cousin is \ans{\(7\)} and Zara is \ans{\(28\)}.
+
+  \item Let Lily's age be \(l\). Mum is \(l+26\). Their ages add to \(50\):
+  \[
+  l+(l+26)=50\Rightarrow 2l+26=50\Rightarrow 2l=24\Rightarrow l=12.
+  \]
+  Lily is \ans{\(12\)} years old. (Mum is \(38\).)
+
+  \item Let one apple cost \(a\) pounds. Then
+  \[
+  5a+2=4.50\Rightarrow 5a=2.50\Rightarrow a=0.50.
+  \]
+  One apple costs \ans{50p}.
+
+  \item Let the journey be \(m\) miles. The cost is \(3+2m\), so
+  \[
+  3+2m=19\Rightarrow 2m=16\Rightarrow m=8.
+  \]
+  The journey was \ans{\(8\) miles}.
+
+  \item Let Tom have \(t\) pounds. Then Sara has \(t+5\). Together they have \(37\):
+  \[
+  t+(t+5)=37\Rightarrow 2t+5=37\Rightarrow 2t=32\Rightarrow t=16.
+  \]
+  Tom has \ans{\pounds 16} and Sara has \ans{\pounds 21}.
+\end{enumerate}
+
+\sect{9. Challenge}
+
+\Q{14} Let the quantity be \(x\). Then
+\[
+x+\frac{x}{7}=19.
+\]
+Write this with a common denominator:
+\[
+\frac{7x+x}{7}=19\Rightarrow \frac{8x}{7}=19.
+\]
+So
+\[
+8x=19\times7=133\Rightarrow x=\frac{133}{8}=16\frac58=16.625.
+\]
+The quantity is \ans{\(16\frac58\)} or \ans{\(16.625\)}.
+
+\Q{15}
+\[
+14x+15=71\Rightarrow 14x=71-15=56\Rightarrow x=56\div14=\A{4}.
+\]
+So \ans{\(x=4\)}.
+
+\Q{16} Let Diophantus live to age \(x\). The phases of his life add to \(x\):
+\[
+\frac{x}{6}+\frac{x}{12}+\frac{x}{7}+5+\frac{x}{2}+4=x.
+\]
+The fractions have common denominator \(84\):
+\[
+\frac{14x+7x+12x+42x}{84}+9=x.
+\]
+That is
+\[
+\frac{75x}{84}+9=x.
+\]
+Subtract \(\frac{75x}{84}\) from both sides:
+\[
+9=x-\frac{75x}{84}=\frac{84x-75x}{84}=\frac{9x}{84}.
+\]
+Thus
+\[
+9=\frac{9x}{84}\Rightarrow x=84.
+\]
+Diophantus was \ans{84 years old} when he died.
+
+\Q{17} Let Kim's age now be \(k\). In \(10\) years' time her age is \(k+10\), and this is twice her current age:
+\[
+k+10=2k\Rightarrow 10=k.
+\]
+Kim is \ans{10 years old}.
+
+\Q{18} The four angles add to \(360^\circ\):
+\[
+x+2x+3x+90=360\Rightarrow 6x+90=360\Rightarrow 6x=270\Rightarrow x=\A{45^\circ}.
+\]
+So \ans{\(x=45^\circ\)}.
+
+\Q{19} The angles of the triangle add to \(180^\circ\):
+\[
+x+(x+10)+(x+20)=180\Rightarrow 3x+30=180\Rightarrow 3x=150\Rightarrow x=50.
+\]
+The three angles are
+\[
+50^\circ,\qquad 50+10=60^\circ,\qquad 50+20=70^\circ.
+\]
+So the angles are \ans{\(50^\circ,60^\circ,70^\circ\)}.
+
+\Q{20} Let the number be \(n\). Double it and add \(10\) equals multiply it by \(4\) and subtract \(2\):
+\[
+2n+10=4n-2.
+\]
+Add \(2\) to both sides:
+\[
+2n+12=4n.
+\]
+Subtract \(2n\):
+\[
+12=2n\Rightarrow n=6.
+\]
+The number is \ans{6}.
+
+\Q{21} Let the three consecutive even numbers be \(n\), \(n+2\), \(n+4\). Their sum is \(54\):
+\[
+n+(n+2)+(n+4)=54\Rightarrow 3n+6=54\Rightarrow 3n=48\Rightarrow n=16.
+\]
+The numbers are \ans{\(16,18,20\)}.
+
+\Q{22} Let Bob have \(b\) pounds. Then Ann has \(b+3\) and Cat has \(2(b+3)=2b+6\). Altogether they have \(45\):
+\[
+b+(b+3)+(2b+6)=45.
+\]
+Simplify:
+\[
+4b+9=45\Rightarrow 4b=36\Rightarrow b=9.
+\]
+Bob has \ans{\pounds 9}. (Ann has \pounds 12 and Cat has \pounds 24.)
+
+\Q{23} Let the number in each box be \(n\). Then
+\[
+n+n+n=n+12.
+\]
+So
+\[
+3n=n+12\Rightarrow 2n=12\Rightarrow n=6.
+\]
+The number is \ans{6}.
+
+\end{document}

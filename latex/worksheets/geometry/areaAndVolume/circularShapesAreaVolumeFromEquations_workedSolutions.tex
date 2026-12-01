@@ -1,0 +1,637 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\definecolor{mainblue}{RGB}{30,80,150}
+\definecolor{lightblue}{RGB}{232,240,252}
+
+\newtcolorbox{solbox}[1][]{
+  breakable,
+  enhanced,
+  colback=lightblue!55,
+  colframe=mainblue,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=6pt,
+  right=6pt,
+  top=5pt,
+  bottom=5pt,
+  title={#1},
+  fonttitle=\bfseries,
+  coltitle=white,
+  colbacktitle=mainblue
+}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries\color{mainblue} Circles, Sectors, Spheres \& Cylinders}\\[2pt]
+{\large\bfseries Worked Solutions}\\[2pt]
+{\small All final answers are rounded to 1 decimal place unless exact.}
+\end{center}
+
+\begin{tcolorbox}[colback=white,colframe=mainblue,title={\bfseries Formula reminders},fonttitle=\bfseries]
+\begin{itemize}
+  \item Circle: \(A=\pi r^2\) and \(C=2\pi r\).
+  \item Sector area: \(A=\dfrac{\theta}{360}\pi r^2\).
+  \item Arc length: \(L=\dfrac{\theta}{360}\times 2\pi r\).
+  \item Sphere: \(V=\dfrac{4}{3}\pi r^3\) and \(A=4\pi r^2\).
+  \item Cylinder: \(V=\pi r^2h\), curved surface area \(=2\pi rh\), total surface area \(=2\pi r^2+2\pi rh\).
+  \item If a diameter is given, first find the radius: \(r=d\div 2\).
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Set A}
+
+\begin{solbox}[Set A --- Question 1]
+\textbf{Given:} sector angle \(\theta=45^\circ\), radius \(r=8\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+A_{\text{sector}}=\frac{\theta}{360}\pi r^2.
+\]
+
+\textbf{Substitute:}
+\[
+A=\frac{45}{360}\times \pi \times 8^2.
+\]
+
+\textbf{Calculate:}
+\[
+A=\frac18\times \pi \times 64=8\pi\approx 25.1327.
+\]
+
+\textbf{Answer:} \(\boxed{25.1\ \text{cm}^2}\).
+\end{solbox}
+
+\begin{solbox}[Set A --- Question 2]
+\textbf{Given:} radius \(r=5\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+V_{\text{sphere}}=\frac{4}{3}\pi r^3.
+\]
+
+\textbf{Substitute:}
+\[
+V=\frac{4}{3}\times \pi \times 5^3.
+\]
+
+\textbf{Calculate:}
+\[
+V=\frac{4}{3}\times \pi \times 125
+=\frac{500}{3}\pi\approx 523.5988.
+\]
+
+\textbf{Answer:} \(\boxed{523.6\ \text{cm}^3}\).
+\end{solbox}
+
+\begin{solbox}[Set A --- Question 3]
+\textbf{Given:} radius \(r=3\,\text{cm}\), height \(h=10\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+V_{\text{cylinder}}=\pi r^2h.
+\]
+
+\textbf{Substitute:}
+\[
+V=\pi\times 3^2\times 10.
+\]
+
+\textbf{Calculate:}
+\[
+V=\pi\times 9\times 10=90\pi\approx 282.7433.
+\]
+
+\textbf{Answer:} \(\boxed{282.7\ \text{cm}^3}\).
+\end{solbox}
+
+\begin{solbox}[Set A --- Question 4]
+\textbf{Given:} radius \(r=7\,\text{m}\).
+
+\textbf{Formula:}
+\[
+C=2\pi r.
+\]
+
+\textbf{Substitute:}
+\[
+C=2\times \pi\times 7.
+\]
+
+\textbf{Calculate:}
+\[
+C=14\pi\approx 43.9823.
+\]
+
+\textbf{Answer:} \(\boxed{44.0\ \text{m}}\).
+\end{solbox}
+
+\begin{solbox}[Set A --- Question 5]
+\textbf{Given:} arc angle \(\theta=60^\circ\), radius \(r=12\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+L=\frac{\theta}{360}\times 2\pi r.
+\]
+
+\textbf{Substitute:}
+\[
+L=\frac{60}{360}\times 2\pi\times 12.
+\]
+
+\textbf{Calculate:}
+\[
+L=\frac16\times 24\pi=4\pi\approx 12.5664.
+\]
+
+\textbf{Answer:} \(\boxed{12.6\ \text{cm}}\).
+\end{solbox}
+
+\begin{solbox}[Set A --- Question 6]
+\textbf{Given:} radius \(r=4\,\text{mm}\).
+
+\textbf{Formula:}
+\[
+A_{\text{sphere}}=4\pi r^2.
+\]
+
+\textbf{Substitute:}
+\[
+A=4\times \pi\times 4^2.
+\]
+
+\textbf{Calculate:}
+\[
+A=4\times \pi\times 16=64\pi\approx 201.0619.
+\]
+
+\textbf{Answer:} \(\boxed{201.1\ \text{mm}^2}\).
+\end{solbox}
+
+\section*{Set B}
+
+\begin{solbox}[Set B --- Question 1]
+\textbf{Given:} radius \(r=5\,\text{cm}\), height \(h=8\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+A_{\text{total cylinder}}=2\pi r^2+2\pi rh.
+\]
+
+\textbf{Substitute:}
+\[
+A=2\pi(5)^2+2\pi(5)(8).
+\]
+
+\textbf{Calculate:}
+\[
+A=2\pi(25)+80\pi=50\pi+80\pi=130\pi\approx 408.4070.
+\]
+
+\textbf{Answer:} \(\boxed{408.4\ \text{cm}^2}\).
+\end{solbox}
+
+\begin{solbox}[Set B --- Question 2]
+\textbf{Given:} arc angle \(\theta=120^\circ\), radius \(r=9\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+L=\frac{\theta}{360}\times 2\pi r.
+\]
+
+\textbf{Substitute:}
+\[
+L=\frac{120}{360}\times 2\pi\times 9.
+\]
+
+\textbf{Calculate:}
+\[
+L=\frac13\times 18\pi=6\pi\approx 18.8496.
+\]
+
+\textbf{Answer:} \(\boxed{18.8\ \text{cm}}\).
+\end{solbox}
+
+\begin{solbox}[Set B --- Question 3]
+\textbf{Given:} radius \(r=6\,\text{m}\).
+
+\textbf{Formula:}
+\[
+A_{\text{circle}}=\pi r^2.
+\]
+
+\textbf{Substitute:}
+\[
+A=\pi\times 6^2.
+\]
+
+\textbf{Calculate:}
+\[
+A=36\pi\approx 113.0973.
+\]
+
+\textbf{Answer:} \(\boxed{113.1\ \text{m}^2}\).
+\end{solbox}
+
+\begin{solbox}[Set B --- Question 4]
+\textbf{Given:} radius \(r=9\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+V_{\text{sphere}}=\frac{4}{3}\pi r^3.
+\]
+
+\textbf{Substitute:}
+\[
+V=\frac{4}{3}\times \pi\times 9^3.
+\]
+
+\textbf{Calculate:}
+\[
+V=\frac{4}{3}\times \pi\times 729
+=972\pi\approx 3053.6281.
+\]
+
+\textbf{Answer:} \(\boxed{3053.6\ \text{cm}^3}\).
+\end{solbox}
+
+\begin{solbox}[Set B --- Question 5]
+\textbf{Given:} sector angle \(\theta=72^\circ\), radius \(r=10\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+A_{\text{sector}}=\frac{\theta}{360}\pi r^2.
+\]
+
+\textbf{Substitute:}
+\[
+A=\frac{72}{360}\times \pi\times 10^2.
+\]
+
+\textbf{Calculate:}
+\[
+A=\frac15\times 100\pi=20\pi\approx 62.8319.
+\]
+
+\textbf{Answer:} \(\boxed{62.8\ \text{cm}^2}\).
+\end{solbox}
+
+\begin{solbox}[Set B --- Question 6]
+\textbf{Given:} radius \(r=4\,\text{cm}\), height \(h=15\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+A_{\text{curved cylinder}}=2\pi rh.
+\]
+
+\textbf{Substitute:}
+\[
+A=2\pi(4)(15).
+\]
+
+\textbf{Calculate:}
+\[
+A=120\pi\approx 376.9911.
+\]
+
+\textbf{Answer:} \(\boxed{377.0\ \text{cm}^2}\).
+\end{solbox}
+
+\begin{solbox}[Set B --- Question 7]
+\textbf{Given:} radius \(r=7\,\text{cm}\), height \(h=3\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+V_{\text{cylinder}}=\pi r^2h.
+\]
+
+\textbf{Substitute:}
+\[
+V=\pi\times 7^2\times 3.
+\]
+
+\textbf{Calculate:}
+\[
+V=\pi\times 49\times 3=147\pi\approx 461.8141.
+\]
+
+\textbf{Answer:} \(\boxed{461.8\ \text{cm}^3}\).
+\end{solbox}
+
+\begin{solbox}[Set B --- Question 8]
+\textbf{Given:} radius \(r=8\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+A_{\text{sphere}}=4\pi r^2.
+\]
+
+\textbf{Substitute:}
+\[
+A=4\pi\times 8^2.
+\]
+
+\textbf{Calculate:}
+\[
+A=4\pi\times 64=256\pi\approx 804.2477.
+\]
+
+\textbf{Answer:} \(\boxed{804.2\ \text{cm}^2}\).
+\end{solbox}
+
+\section*{Set C}
+
+\begin{solbox}[Set C --- Question 1]
+\textbf{Given:} diameter \(d=12\,\text{cm}\), so
+\[
+r=d\div 2=12\div 2=6\,\text{cm}.
+\]
+
+\textbf{Formula:}
+\[
+A_{\text{sphere}}=4\pi r^2.
+\]
+
+\textbf{Substitute:}
+\[
+A=4\pi\times 6^2.
+\]
+
+\textbf{Calculate:}
+\[
+A=4\pi\times 36=144\pi\approx 452.3893.
+\]
+
+\textbf{Answer:} \(\boxed{452.4\ \text{cm}^2}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 2]
+\textbf{Given:} sector angle \(\theta=300^\circ\), radius \(r=6\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+A_{\text{sector}}=\frac{\theta}{360}\pi r^2.
+\]
+
+\textbf{Substitute:}
+\[
+A=\frac{300}{360}\times \pi\times 6^2.
+\]
+
+\textbf{Calculate:}
+\[
+A=\frac56\times 36\pi=30\pi\approx 94.2478.
+\]
+
+\textbf{Answer:} \(\boxed{94.2\ \text{cm}^2}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 3]
+\textbf{Given:} diameter \(d=10\,\text{cm}\), so
+\[
+r=10\div 2=5\,\text{cm},
+\]
+and height \(h=7\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+V_{\text{cylinder}}=\pi r^2h.
+\]
+
+\textbf{Substitute:}
+\[
+V=\pi\times 5^2\times 7.
+\]
+
+\textbf{Calculate:}
+\[
+V=\pi\times 25\times 7=175\pi\approx 549.7787.
+\]
+
+\textbf{Answer:} \(\boxed{549.8\ \text{cm}^3}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 4]
+\textbf{Given:} arc angle \(\theta=150^\circ\), radius \(r=4.5\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+L=\frac{\theta}{360}\times 2\pi r.
+\]
+
+\textbf{Substitute:}
+\[
+L=\frac{150}{360}\times 2\pi\times 4.5.
+\]
+
+\textbf{Calculate:}
+\[
+L=\frac{5}{12}\times 9\pi
+=\frac{45\pi}{12}
+=\frac{15\pi}{4}
+\approx 11.7810.
+\]
+
+\textbf{Answer:} \(\boxed{11.8\ \text{cm}}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 5]
+\textbf{Given:} diameter \(d=15\,\text{m}\), so
+\[
+r=15\div 2=7.5\,\text{m}.
+\]
+
+\textbf{Formula:}
+\[
+C=2\pi r.
+\]
+
+\textbf{Substitute:}
+\[
+C=2\pi\times 7.5.
+\]
+
+\textbf{Calculate:}
+\[
+C=15\pi\approx 47.1239.
+\]
+
+\textbf{Answer:} \(\boxed{47.1\ \text{m}}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 6]
+\textbf{Given:} radius \(r=2.5\,\text{m}\).
+
+\textbf{Formula:}
+\[
+V_{\text{sphere}}=\frac{4}{3}\pi r^3.
+\]
+
+\textbf{Substitute:}
+\[
+V=\frac{4}{3}\times \pi\times 2.5^3.
+\]
+
+\textbf{Calculate:}
+\[
+V=\frac{4}{3}\pi(15.625)
+=\frac{62.5\pi}{3}
+\approx 65.4498.
+\]
+
+\textbf{Answer:} \(\boxed{65.4\ \text{m}^3}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 7]
+\textbf{Given:} diameter \(d=20\,\text{cm}\), so
+\[
+r=20\div 2=10\,\text{cm},
+\]
+and height \(h=2\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+V_{\text{cylinder}}=\pi r^2h.
+\]
+
+\textbf{Substitute:}
+\[
+V=\pi\times 10^2\times 2.
+\]
+
+\textbf{Calculate:}
+\[
+V=\pi\times 100\times 2=200\pi\approx 628.3185.
+\]
+
+\textbf{Answer:} \(\boxed{628.3\ \text{cm}^3}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 8]
+\textbf{Given:} arc angle \(\theta=240^\circ\), radius \(r=5\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+L=\frac{\theta}{360}\times 2\pi r.
+\]
+
+\textbf{Substitute:}
+\[
+L=\frac{240}{360}\times 2\pi\times 5.
+\]
+
+\textbf{Calculate:}
+\[
+L=\frac23\times 10\pi
+=\frac{20\pi}{3}
+\approx 20.9440.
+\]
+
+\textbf{Answer:} \(\boxed{20.9\ \text{cm}}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 9]
+\textbf{Given:} radius \(r=0.5\,\text{cm}\), height \(h=30\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+A_{\text{total cylinder}}=2\pi r^2+2\pi rh.
+\]
+
+\textbf{Substitute:}
+\[
+A=2\pi(0.5)^2+2\pi(0.5)(30).
+\]
+
+\textbf{Calculate:}
+\[
+A=2\pi(0.25)+30\pi
+=0.5\pi+30\pi
+=30.5\pi
+\approx 95.8186.
+\]
+
+\textbf{Answer:} \(\boxed{95.8\ \text{cm}^2}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 10]
+\textbf{Given:} sector angle \(\theta=1^\circ\), radius \(r=50\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+A_{\text{sector}}=\frac{\theta}{360}\pi r^2.
+\]
+
+\textbf{Substitute:}
+\[
+A=\frac{1}{360}\times \pi\times 50^2.
+\]
+
+\textbf{Calculate:}
+\[
+A=\frac{1}{360}\times 2500\pi
+=\frac{2500\pi}{360}
+=\frac{125\pi}{18}
+\approx 21.8166.
+\]
+
+\textbf{Answer:} \(\boxed{21.8\ \text{cm}^2}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 11]
+\textbf{Given:} diameter \(d=2\,\text{cm}\), so
+\[
+r=2\div 2=1\,\text{cm},
+\]
+and height \(h=50\,\text{cm}\).
+
+\textbf{Formula:}
+\[
+V_{\text{cylinder}}=\pi r^2h.
+\]
+
+\textbf{Substitute:}
+\[
+V=\pi\times 1^2\times 50.
+\]
+
+\textbf{Calculate:}
+\[
+V=\pi\times 1\times 50=50\pi\approx 157.0796.
+\]
+
+\textbf{Answer:} \(\boxed{157.1\ \text{cm}^3}\).
+\end{solbox}
+
+\begin{solbox}[Set C --- Question 12]
+\textbf{Given:} arc angle \(\theta=2^\circ\), radius \(r=100\,\text{m}\).
+
+\textbf{Formula:}
+\[
+L=\frac{\theta}{360}\times 2\pi r.
+\]
+
+\textbf{Substitute:}
+\[
+L=\frac{2}{360}\times 2\pi\times 100.
+\]
+
+\textbf{Calculate:}
+\[
+L=\frac{1}{180}\times 200\pi
+=\frac{10\pi}{9}
+\approx 3.4907.
+\]
+
+\textbf{Answer:} \(\boxed{3.5\ \text{m}}\).
+\end{solbox}
+
+\end{document}
