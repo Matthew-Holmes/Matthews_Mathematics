@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.4cm,top=1.1cm,bottom=1.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{mainblue}{RGB}{30,80,150}
+\definecolor{lightblue}{RGB}{232,240,252}
+\definecolor{arcred}{RGB}{200,40,40}
+\definecolor{surf}{RGB}{245,160,60}
+
+% ---------- Header ----------
+\newcommand{\header}[2]{%
+  {\Large\bfseries\color{mainblue} Circles, Sectors, Spheres \& Cylinders}\hfill
+  {\large\bfseries #1}\\[2pt]
+  {\small\itshape #2}\hfill Name: \underline{\hspace{4cm}}\par\vspace{6pt}}
+
+% =====================================================================
+%  MINI DIAGRAMS FOR THE FORMULA BOXES
+% =====================================================================
+\tikzset{lab/.style={font=\footnotesize}}
+\newcommand{\minicircle}[1]{% #1 = fill style
+\begin{tikzpicture}
+  \def\R{0.72}
+  \fill[#1] (0,0) circle (\R); \draw[thick] (0,0) circle (\R);
+  \draw (0,0) -- node[lab,above,sloped]{$r$} (30:\R); \fill (0,0) circle (1pt);
+\end{tikzpicture}}
+\newcommand{\minicirc}{%
+\begin{tikzpicture}
+  \def\R{0.72}
+  \draw[arcred,line width=2pt] (0,0) circle (\R);
+  \draw (0,0) -- node[lab,above,sloped]{$r$} (30:\R); \fill (0,0) circle (1pt);
+\end{tikzpicture}}
+\newcommand{\miniarc}{%
+\begin{tikzpicture}
+  \def\R{0.85}
+  \draw[gray,dashed] (75:\R) arc (75:360:\R);
+  \draw (0,0) -- node[lab,below]{$r$} (0:\R); \draw (0,0) -- (75:\R);
+  \draw[arcred,line width=2pt] (0:\R) arc (0:75:\R);
+  \draw (0:0.25) arc (0:75:0.25); \node[lab] at (37:0.47) {$\theta$};
+  \fill (0,0) circle (1pt);
+\end{tikzpicture}}
+\newcommand{\minisector}{%
+\begin{tikzpicture}
+  \def\R{0.95}
+  \fill[surf!45] (0,0) -- (0:\R) arc (0:75:\R) -- cycle;
+  \draw[thick] (0,0) -- node[lab,below]{$r$} (0:\R) arc (0:75:\R) -- cycle;
+  \draw (0:0.25) arc (0:75:0.25); \node[lab] at (37:0.47) {$\theta$};
+  \fill (0,0) circle (1pt);
+\end{tikzpicture}}
+\newcommand{\minisphere}[1]{% #1 = outer colour
+\begin{tikzpicture}
+  \def\R{0.72}
+  \shade[inner color=white,outer color=#1] (0,0) circle (\R);
+  \draw[thick] (0,0) circle (\R);
+  \draw (-\R,0) arc[start angle=180,end angle=360,x radius=\R,y radius=0.3*\R];
+  \draw[dashed] (\R,0) arc[start angle=0,end angle=180,x radius=\R,y radius=0.3*\R];
+  \draw (0,0) -- (45:\R); \node[lab] at (62:0.42) {$r$}; \fill (0,0) circle (1pt);
+\end{tikzpicture}}
+% \minicyl{side fill}{top fill}{bottom visible fill}
+\newcommand{\minicyl}[3]{%
+\begin{tikzpicture}
+  \def\R{0.5} \def\H{1.1} \def\E{0.15}
+  \fill[#1] (-\R,0) -- (-\R,\H) arc[start angle=180,end angle=360,x radius=\R,y radius=\E] -- (\R,0) arc[start angle=360,end angle=180,x radius=\R,y radius=\E];
+  \fill[#2] (0,\H) ellipse[x radius=\R,y radius=\E];
+  \draw[thick] (0,\H) ellipse[x radius=\R,y radius=\E];
+  \draw[thick] (-\R,0) -- (-\R,\H); \draw[thick] (\R,0) -- (\R,\H);
+  \draw[thick] (-\R,0) arc[start angle=180,end angle=360,x radius=\R,y radius=\E];
+  \draw[dashed] (\R,0) arc[start angle=0,end angle=180,x radius=\R,y radius=\E];
+  \draw (0,\H) -- (\R,\H); \node[lab,above] at (0.25,\H+\E-0.05) {$r$};
+  \draw[<->] (\R+0.15,0) -- node[lab,right]{$h$} (\R+0.15,\H);
+\end{tikzpicture}}
+
+% Formula box: \formbox{name}{formula}{diagram}
+\newcommand{\formbox}[3]{%
+\begin{tcolorbox}[enhanced,colback=white,colframe=mainblue,boxrule=1pt,arc=3pt,
+  left=3pt,right=3pt,top=2pt,bottom=2pt,height=2.35cm,valign=center,
+  colbacktitle=white,coltitle=mainblue,titlerule=0.4pt,titlerule style=mainblue!40,
+  title={\bfseries #1},fonttitle=\normalsize,halign title=center]
+\begin{minipage}[c]{1.85cm}\centering #3\end{minipage}\hfill
+\begin{minipage}[c]{3.55cm}\centering\large #2\end{minipage}
+\end{tcolorbox}}
+
+\newcommand{\formulapage}{%
+\begin{tcbraster}[raster columns=3,raster column skip=6pt,raster row skip=6pt]
+\formbox{Area circle}{$A=\pi r^2$}{\minicircle{surf!45}}
+\formbox{Circumference}{$C=2\pi r$}{\minicirc}
+\formbox{Volume sphere}{$V=\tfrac{4}{3}\pi r^3$}{\minisphere{mainblue!35}}
+\formbox{Arc length}{$L=\dfrac{\theta}{360}\times 2\pi r$}{\miniarc}
+\formbox{Area sector}{$A=\dfrac{\theta}{360}\times \pi r^2$}{\minisector}
+\formbox{SA sphere}{$A=4\pi r^2$}{\minisphere{surf!70}}
+\formbox{Volume cylinder}{$V=\pi r^2 h$}{\minicyl{mainblue!20}{mainblue!32}{}}
+\formbox{Curved SA cylinder}{$A=2\pi r h$}{\minicyl{surf!45}{white}{}}
+\formbox{Total SA cylinder}{$A=2\pi r^2+2\pi r h$}{\minicyl{surf!45}{surf!70}{}}
+\end{tcbraster}
+\vspace{1pt}
+{\centering\small\textcolor{mainblue}{\textbf{Remember:}} if you are given the diameter, $r = d \div 2$.
+\quad Give all answers to 1 decimal place.\par}
+\vspace{4pt}}
+
+% =====================================================================
+%  QUESTION PICTURES
+% =====================================================================
+% \sectorpic{start angle}{theta}{radius label}
+\newcommand{\sectorpic}[3]{%
+\begin{tikzpicture}
+  \def\R{1.45}
+  \fill[surf!40] (0,0) -- ({#1}:\R) arc ({#1}:{#1+#2}:\R) -- cycle;
+  \draw[thick] (0,0) -- node[sloped,below,font=\small]{#3} ({#1}:\R) arc ({#1}:{#1+#2}:\R) -- cycle;
+  \draw ({#1}:0.32) arc ({#1}:{#1+#2}:0.32);
+  \node[font=\small] at ({#1+#2/2}:{0.62+18/#2}) {$#2^\circ$};
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}}
+% \arcpic{start angle}{theta}{radius label}
+\newcommand{\arcpic}[3]{%
+\begin{tikzpicture}
+  \def\R{1.35}
+  \draw[gray,dashed] ({#1+#2}:\R) arc ({#1+#2}:{#1+360}:\R);
+  \draw (0,0) -- node[sloped,below,font=\small]{#3} ({#1}:\R);
+  \draw (0,0) -- ({#1+#2}:\R);
+  \draw[arcred,line width=2.2pt] ({#1}:\R) arc ({#1}:{#1+#2}:\R);
+  \draw ({#1}:0.32) arc ({#1}:{#1+#2}:0.32);
+  \node[font=\small] at ({#1+#2/2}:{0.62+18/#2}) {$#2^\circ$};
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}}
+\newcommand{\circlepicr}[1]{%
+\begin{tikzpicture}
+  \def\R{1.2}
+  \fill[mainblue!10] (0,0) circle (\R); \draw[thick] (0,0) circle (\R);
+  \draw (0,0) -- node[sloped,above,font=\small]{#1} (35:\R);
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}}
+\newcommand{\circlepicd}[1]{%
+\begin{tikzpicture}
+  \def\R{1.2}
+  \fill[mainblue!10] (0,0) circle (\R); \draw[thick] (0,0) circle (\R);
+  \draw[<->] (-\R,0) -- node[above,font=\small]{#1} (\R,0);
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}}
+\newcommand{\spherebase}{%
+  \def\R{1.2}
+  \shade[inner color=white,outer color=mainblue!30] (0,0) circle (\R);
+  \draw[thick] (0,0) circle (\R);
+  \draw (-\R,0) arc[start angle=180,end angle=360,x radius=\R,y radius=0.32*\R];
+  \draw[dashed] (\R,0) arc[start angle=0,end angle=180,x radius=\R,y radius=0.32*\R];
+  \fill (0,0) circle (1.2pt);}
+\newcommand{\spherepicr}[1]{%
+\begin{tikzpicture}\spherebase
+  \draw[thick] (0,0) -- node[sloped,above,font=\small,fill=white,fill opacity=0.75,text opacity=1,inner sep=1pt]{#1} (30:\R);
+\end{tikzpicture}}
+\newcommand{\spherepicd}[1]{%
+\begin{tikzpicture}\spherebase
+  \draw[thick,<->] (-\R,0) -- (\R,0); \node[font=\small,fill=white,fill opacity=0.75,text opacity=1,inner sep=1pt] at (0,0.5) {#1};
+\end{tikzpicture}}
+% \cylpicg{r or d}{label}{height label}{draw radius}{draw height}
+\newcommand{\cylpicg}[5]{%
+\begin{tikzpicture}
+  \def\R{#4} \def\H{#5} \pgfmathsetmacro{\E}{min(0.24,0.3*#4)}
+  \fill[mainblue!12] (-\R,0) -- (-\R,\H) arc[start angle=180,end angle=360,x radius=\R,y radius=\E] -- (\R,0) arc[start angle=360,end angle=180,x radius=\R,y radius=\E];
+  \fill[mainblue!22] (0,\H) ellipse[x radius=\R,y radius=\E];
+  \draw[thick] (0,\H) ellipse[x radius=\R,y radius=\E];
+  \draw[thick] (-\R,0) -- (-\R,\H); \draw[thick] (\R,0) -- (\R,\H);
+  \draw[thick] (-\R,0) arc[start angle=180,end angle=360,x radius=\R,y radius=\E];
+  \draw[dashed] (\R,0) arc[start angle=0,end angle=180,x radius=\R,y radius=\E];
+  \fill (0,\H) circle (1pt);
+  \ifx r#1
+    \draw (0,\H) -- (\R,\H); \node[above,font=\small] at (\R/2,\H+\E) {#2};
+  \else
+    \draw[<->] (-\R,\H) -- (\R,\H); \node[above,font=\small] at (0,\H+\E) {#2};
+  \fi
+  \draw[<->] (\R+0.25,0) -- node[right,font=\small]{#3} (\R+0.25,\H);
+\end{tikzpicture}}
+\newcommand{\cylpic}[3]{\cylpicg{#1}{#2}{#3}{0.8}{2.0}}
+% very thin arc: \thinarcpic{theta}{radius label}
+\newcommand{\thinarcpic}[2]{%
+\begin{tikzpicture}
+  \def\R{2.85}
+  \draw (0,0) -- (12:\R); \draw (0,0) -- ({12+#1}:\R);
+  \draw[arcred,line width=2.5pt] (12:\R) arc (12:{12+#1}:\R);
+  \draw[<->] ($(0,0)+(-78:0.25)$) -- node[below,sloped,font=\small]{#2} ($(12:\R)+(-78:0.25)$);
+  \node[font=\small] (t) at (0.35,0.85) {$#1^\circ$};
+  \draw[->,thin] (t.south east) to[bend left=20] (13:0.75);
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}}
+% very thin sector: \thinsectorpic{theta}{radius label}
+\newcommand{\thinsectorpic}[2]{%
+\begin{tikzpicture}
+  \def\R{2.85}
+  \fill[surf!60] (0,0) -- (12:\R) arc (12:{12+#1}:\R) -- cycle;
+  \draw[thick] (0,0) -- (12:\R) arc (12:{12+#1}:\R) -- cycle;
+  \draw[<->] ($(0,0)+(-78:0.25)$) -- node[below,sloped,font=\small]{#2} ($(12:\R)+(-78:0.25)$);
+  \node[font=\small] (t) at (0.35,0.85) {$#1^\circ$};
+  \draw[->,thin] (t.south east) to[bend left=20] (12.5:0.75);
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}}
+
+% =====================================================================
+%  QUESTIONS
+% =====================================================================
+\newcommand{\fld}[1]{#1 $=$ \underline{\hspace{2cm}}\\[8pt]}
+\newcommand{\pw}{\raisebox{1.1ex}{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{1.6ex}\hspace{1.6ex}}}}
+\tcbset{qstyle/.style={enhanced,colback=white,colframe=gray!55,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt}}
+\newcommand{\qnum}[1]{{\large\bfseries\color{mainblue}#1.}\ \ }
+% Scaffolded: \q{number}{question}{picture}{fields}{units}
+\newcommand{\q}[5]{%
+\begin{tcolorbox}[qstyle]
+\qnum{#1}#2\par\vspace{3pt}
+\begin{minipage}[c][2.9cm][c]{3.5cm}\centering #3\end{minipage}\hfill
+\begin{minipage}[c]{4.4cm}#4Which formula?\\[10pt]\rule{4.2cm}{0.4pt}\end{minipage}\par\vspace{6pt}
+Substitute: \hrulefill\\[11pt]
+\textbf{Answer:} \underline{\hspace{3cm}}\ #5
+\end{tcolorbox}}
+% Unscaffolded: \qc{number}{question}{picture}
+\newcommand{\qc}[3]{%
+\begin{tcolorbox}[qstyle]
+\qnum{#1}#2\par\vspace{2pt}
+\begin{minipage}[c][2.55cm][c]{3.5cm}\centering #3\end{minipage}\hfill
+\begin{minipage}[c][2.55cm][b]{4.4cm}\raggedleft\textbf{Answer:} \underline{\hspace{2.6cm}}\end{minipage}
+\end{tcolorbox}}
+\newenvironment{qgrid}{\begin{tcbraster}[raster columns=2,raster column skip=8pt,raster row skip=7pt,raster equal height=rows]}{\end{tcbraster}}
+
+\begin{document}
+
+% ======================= PAGE 1 =======================
+\header{Set A}{Units given --- fill in the values, choose the formula, substitute.}
+\formulapage
+\begin{qgrid}
+\q{1}{Find the \textbf{area} of the sector.}{\sectorpic{0}{45}{8 cm}}{\fld{$\theta$}\fld{$r$}}{cm$^2$}
+\q{2}{Find the \textbf{volume} of the sphere.}{\spherepicr{5 cm}}{\fld{$r$}}{cm$^3$}
+\q{3}{Find the \textbf{volume} of the cylinder.}{\cylpic{r}{3 cm}{10 cm}}{\fld{$r$}\fld{$h$}}{cm$^3$}
+\q{4}{Find the \textbf{circumference} of the circle.}{\circlepicr{7 m}}{\fld{$r$}}{m}
+\q{5}{Find the length of the \textbf{red arc}.}{\arcpic{20}{60}{12 cm}}{\fld{$\theta$}\fld{$r$}}{cm}
+\q{6}{Find the \textbf{surface area} of the sphere.}{\spherepicr{4 mm}}{\fld{$r$}}{mm$^2$}
+\end{qgrid}
+\newpage
+
+% ======================= PAGE 2 =======================
+\header{Set B}{Fill in the power box for the units --- leave it empty if no power is needed.}
+\vspace{4pt}
+\begin{qgrid}
+\q{1}{Find the \textbf{total surface area} of the cylinder.}{\cylpic{r}{5 cm}{8 cm}}{\fld{$r$}\fld{$h$}}{cm\pw}
+\q{2}{Find the length of the \textbf{red arc}.}{\arcpic{0}{120}{9 cm}}{\fld{$\theta$}\fld{$r$}}{cm\pw}
+\q{3}{Find the \textbf{area} of the circle.}{\circlepicr{6 m}}{\fld{$r$}}{m\pw}
+\q{4}{Find the \textbf{volume} of the sphere.}{\spherepicr{9 cm}}{\fld{$r$}}{cm\pw}
+\q{5}{Find the \textbf{area} of the sector.}{\sectorpic{30}{72}{10 cm}}{\fld{$\theta$}\fld{$r$}}{cm\pw}
+\q{6}{Find the \textbf{curved surface area} of the cylinder.}{\cylpicg{r}{4 cm}{15 cm}{0.5}{2.3}}{\fld{$r$}\fld{$h$}}{cm\pw}
+\q{7}{Find the \textbf{volume} of the cylinder.}{\cylpicg{r}{7 cm}{3 cm}{1.05}{0.9}}{\fld{$r$}\fld{$h$}}{cm\pw}
+\q{8}{Find the \textbf{surface area} of the sphere.}{\spherepicr{8 cm}}{\fld{$r$}}{cm\pw}
+\end{qgrid}
+\newpage
+
+% ======================= PAGE 3 =======================
+\header{Set C}{No help this time --- show your working and include units. Watch for diameters!}
+\vspace{4pt}
+\begin{qgrid}
+\qc{1}{Find the \textbf{surface area} of the sphere.}{\spherepicd{12 cm}}
+\qc{2}{Find the \textbf{area} of the sector.}{\sectorpic{0}{300}{6 cm}}
+\qc{3}{Find the \textbf{volume} of the cylinder.}{\cylpic{d}{10 cm}{7 cm}}
+\qc{4}{Find the length of the \textbf{red arc}.}{\arcpic{10}{150}{4.5 cm}}
+\qc{5}{Find the \textbf{circumference} of the circle.}{\circlepicd{15 m}}
+\qc{6}{Find the \textbf{volume} of the sphere.}{\spherepicr{2.5 m}}
+\qc{7}{Find the \textbf{volume} of the cylinder.}{\cylpicg{d}{20 cm}{2 cm}{1.1}{0.32}}
+\qc{8}{Find the length of the \textbf{red arc}.}{\arcpic{0}{240}{5 cm}}
+\qc{9}{Find the \textbf{total surface area} of the cylinder.}{\cylpicg{r}{0.5 cm}{30 cm}{0.12}{2.1}}
+\qc{10}{Find the \textbf{area} of the sector.}{\thinsectorpic{1}{50 cm}}
+\qc{11}{Find the \textbf{volume} of the cylinder.}{\cylpicg{d}{2 cm}{50 cm}{0.14}{2.1}}
+\qc{12}{Find the length of the \textbf{red arc}.}{\thinarcpic{2}{100 m}}
+\end{qgrid}
+\newpage
+
+% ======================= ANSWERS =======================
+{\Large\bfseries\color{mainblue} Answers}\par\vspace{8pt}
+\renewcommand{\arraystretch}{1.5}
+\small
+\textbf{Set A}\\[2pt]
+\begin{tabular}{|c|l|l|l|}\hline
+Q & Values & Formula \& substitution & Answer \\\hline
+1 & $\theta=45,\ r=8$ & $\frac{45}{360}\times\pi\times 8^2$ & $25.1$ cm$^2$ \\
+2 & $r=5$ & $\frac43\times\pi\times 5^3$ & $523.6$ cm$^3$ \\
+3 & $r=3,\ h=10$ & $\pi\times 3^2\times 10$ & $282.7$ cm$^3$ \\
+4 & $r=7$ & $2\times\pi\times 7$ & $44.0$ m \\
+5 & $\theta=60,\ r=12$ & $\frac{60}{360}\times2\times\pi\times 12$ & $12.6$ cm \\
+6 & $r=4$ & $4\times\pi\times 4^2$ & $201.1$ mm$^2$ \\\hline
+\end{tabular}
+
+\vspace{10pt}\textbf{Set B}\\[2pt]
+\begin{tabular}{|c|l|l|l|}\hline
+Q & Values & Formula \& substitution & Answer \\\hline
+1 & $r=5,\ h=8$ & $2\times\pi\times5^2+2\times\pi\times5\times8$ & $408.4$ cm$^2$ \\
+2 & $\theta=120,\ r=9$ & $\frac{120}{360}\times2\times\pi\times 9$ & $18.8$ cm \\
+3 & $r=6$ & $\pi\times 6^2$ & $113.1$ m$^2$ \\
+4 & $r=9$ & $\frac43\times\pi\times 9^3$ & $3053.6$ cm$^3$ \\
+5 & $\theta=72,\ r=10$ & $\frac{72}{360}\times\pi\times 10^2$ & $62.8$ cm$^2$ \\
+6 & $r=4,\ h=15$ & $2\times\pi\times4\times15$ & $377.0$ cm$^2$ \\
+7 & $r=7,\ h=3$ & $\pi\times 7^2\times 3$ & $461.8$ cm$^3$ \\
+8 & $r=8$ & $4\times\pi\times 8^2$ & $804.2$ cm$^2$ \\\hline
+\end{tabular}
+
+\vspace{10pt}\textbf{Set C}\\[2pt]
+\begin{tabular}{|c|l|l|l|}\hline
+Q & Values & Formula \& substitution & Answer \\\hline
+1 & $d=12,\ r=6$ & $4\times\pi\times 6^2$ & $452.4$ cm$^2$ \\
+2 & $\theta=300,\ r=6$ & $\frac{300}{360}\times\pi\times 6^2$ & $94.2$ cm$^2$ \\
+3 & $d=10,\ r=5,\ h=7$ & $\pi\times 5^2\times 7$ & $549.8$ cm$^3$ \\
+4 & $\theta=150,\ r=4.5$ & $\frac{150}{360}\times2\times\pi\times 4.5$ & $11.8$ cm \\
+5 & $d=15,\ r=7.5$ & $2\times\pi\times 7.5$ & $47.1$ m \\
+6 & $r=2.5$ & $\frac43\times\pi\times 2.5^3$ & $65.4$ m$^3$ \\
+7 & $d=20,\ r=10,\ h=2$ & $\pi\times 10^2\times 2$ & $628.3$ cm$^3$ \\
+8 & $\theta=240,\ r=5$ & $\frac{240}{360}\times2\times\pi\times 5$ & $20.9$ cm \\
+9 & $r=0.5,\ h=30$ & $2\times\pi\times0.5^2+2\times\pi\times0.5\times30$ & $95.8$ cm$^2$ \\
+10 & $\theta=1,\ r=50$ & $\frac{1}{360}\times\pi\times 50^2$ & $21.8$ cm$^2$ \\
+11 & $d=2,\ r=1,\ h=50$ & $\pi\times 1^2\times 50$ & $157.1$ cm$^3$ \\
+12 & $\theta=2,\ r=100$ & $\frac{2}{360}\times2\times\pi\times 100$ & $3.5$ m \\\hline
+\end{tabular}
+
+\end{document}
